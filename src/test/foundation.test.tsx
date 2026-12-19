@@ -1,12 +1,13 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { AppRoutes } from '../App';
 import {
   achievements,
   certifications,
   getOrganizationById,
   getPortfolioStats,
+  profile,
   projects,
 } from '../data';
 
@@ -18,7 +19,7 @@ function renderRoute(path: string) {
   );
 }
 
-describe('Phase 0.1 portfolio data integrity', () => {
+describe('Phase 1 portfolio data integrity', () => {
   it('calculates exactly 28 unique certificates dynamically with no duplicates', () => {
     const stats = getPortfolioStats();
     expect(stats.totalUniqueCertificates).toBe(28);
@@ -44,7 +45,7 @@ describe('Phase 0.1 portfolio data integrity', () => {
     ]);
   });
 
-  it('enforces audit decisions on dates, exclusions, and anomalies', () => {
+  it('enforces audit decisions on dates, exclusions, and privacy', () => {
     const astraWin = achievements.find((a) => a.slug === 'astra-logo-competition-winner-2025');
     expect(astraWin?.dateLabel).toBe('21 September 2025');
     expect(astraWin?.year).toBe(2025);
@@ -75,19 +76,63 @@ describe('Phase 0.1 portfolio data integrity', () => {
   });
 });
 
-describe('Phase 0.1 routing shell', () => {
-  it('renders home, projects, project detail, and custom 404 routes', () => {
+describe('Phase 1 homepage & navigation', () => {
+  it('renders hero, tagline, portrait, featured projects, and dynamic stats', () => {
     renderRoute('/');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Pranav Gaikwad/i);
+    expect(screen.getAllByText(profile.tagline).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByAltText(profile.portrait.alt)).toBeInTheDocument();
     expect(screen.getByText('28')).toBeInTheDocument();
+
+    for (const title of ['PramaanSetu', 'SupeRR Selector', 'Continuum', 'PROOF']) {
+      expect(screen.getByRole('heading', { name: title })).toBeInTheDocument();
+    }
+
+    expect(screen.getByText(/Certification Highlight/i)).toBeInTheDocument();
+    expect(screen.getByText(/Organizations Behind My Journey/i)).toBeInTheDocument();
   });
 
-  it('renders project detail route for approved slug', () => {
-    renderRoute('/projects/pramaansetu');
+  it('switches perspective tabs cleanly', async () => {
+    renderRoute('/');
+    fireEvent.click(screen.getByRole('tab', { name: /Compete/i }));
+    expect(
+      await screen.findByRole('heading', { name: /Ship under pressure/i }),
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('tab', { name: /Organize/i }));
+    expect(
+      await screen.findByRole('heading', { name: /Grow with a community/i }),
+    ).toBeInTheDocument();
+  });
+
+  it('opens and closes mobile menu with Escape key', async () => {
+    renderRoute('/');
+    fireEvent.click(screen.getByRole('button', { name: /Open menu/i }));
+    expect(screen.getByRole('dialog', { name: /Site navigation menu/i })).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    await waitFor(() => {
+      expect(
+        screen.queryByRole('dialog', { name: /Site navigation menu/i }),
+      ).not.toBeInTheDocument();
+    });
+  });
+
+  it('copies email with confirmation feedback', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.assign(navigator, { clipboard: { writeText } });
+
+    renderRoute('/');
+    fireEvent.click(screen.getByRole('button', { name: /Copy email address/i }));
+    expect(writeText).toHaveBeenCalledWith(profile.email);
+    expect(await screen.findByText(new RegExp(`Copied ${profile.email}`))).toBeInTheDocument();
+  });
+
+  it('renders project detail route and custom 404 route', () => {
+    const first = renderRoute('/projects/pramaansetu');
     expect(screen.getByRole('heading', { level: 1, name: 'PramaanSetu' })).toBeInTheDocument();
-  });
+    first.unmount();
 
-  it('renders custom 404 for unknown route', () => {
     renderRoute('/does-not-exist');
     expect(screen.getByRole('heading', { level: 1, name: /Page not found/i })).toBeInTheDocument();
   });
