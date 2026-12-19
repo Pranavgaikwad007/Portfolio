@@ -1,0 +1,24 @@
+# Dependencies and build outputs
+node_modules
+dist
+dist-ssr
+coverage
+*.tsbuildinfo
+
+# Local caches and env files
+.npm-cache
+.env
+.env.*
+!.env.example
+
+# Original private/source assets and working folders (NEVER commit)
+assets-source/
+.work/
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+*.log

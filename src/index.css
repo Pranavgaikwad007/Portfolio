@@ -1,0 +1,52 @@
+@import 'tailwindcss';
+
+/* Design tokens derived directly from primary reference:
+   https://sarthak-sharma-portfolio-six.vercel.app/
+   Final UI components will be implemented in Phase 1. */
+:root {
+  --bg: #030303;
+  --surface: #0b0b0b;
+  --surface-elevated: #11100f;
+  --ink: #f1eee8;
+  --muted: #aaa9a4;
+  --accent: #ff8c59;
+  --line: rgba(204, 220, 245, 0.14);
+  --gutter: clamp(24px, 5vw, 88px);
+
+  --font-sans: 'DM Sans', Arial, sans-serif;
+  --font-display: 'Instrument Serif', 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+}
