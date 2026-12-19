@@ -123,6 +123,7 @@ html[data-motion='off'] * {
 
 .serif-metallic {
   font-style: italic;
+  padding-right: 0.14em;
   background: linear-gradient(110deg, #f1f1f1 0%, #c0c0c0 100%);
   -webkit-background-clip: text;
   background-clip: text;
