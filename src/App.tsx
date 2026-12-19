@@ -1,5 +1,5 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import { SiteShell } from './components/layout/SiteShell';
+import { AppLayout } from './components/layout/AppLayout';
 import { AboutPage } from './pages/AboutPage';
 import { AchievementsPage } from './pages/AchievementsPage';
 import { CertificationsPage } from './pages/CertificationsPage';
@@ -14,7 +14,7 @@ import { SkillsPage } from './pages/SkillsPage';
 export function AppRoutes() {
   return (
     <Routes>
-      <Route element={<SiteShell />}>
+      <Route element={<AppLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/projects" element={<ProjectsPage />} />
