@@ -15,21 +15,51 @@ export function SkillsPage() {
 
   const [selectedSkill, setSelectedSkill] = useState<string>('Python');
   const relations = useMemo(() => getSkillRelations(selectedSkill), [selectedSkill]);
+  const evidenceLookup = useMemo(() => {
+    const map = new Map<string, boolean>();
+    for (const group of skillGroups) {
+      for (const skill of group.skills) {
+        const rel = getSkillRelations(skill);
+        map.set(
+          skill,
+          rel.projects.length > 0 || rel.certifications.length > 0 || rel.experience.length > 0,
+        );
+      }
+    }
+    return map;
+  }, []);
+
+  const linkedCount = useMemo(
+    () => Array.from(evidenceLookup.values()).filter(Boolean).length,
+    [evidenceLookup],
+  );
+  const totalSkills = evidenceLookup.size;
 
   return (
     <div className="space-y-14 pb-8">
       <PageHeader
         index="07"
         label="Technical Skills"
-        rightMeta="EVIDENCE-LINKED TOOLKIT"
+        rightMeta={`${linkedCount} OF ${totalSkills} DIRECTLY LINKED`}
         title={
           <>
             Tools I Use. Skills I Build.
             <br className="hidden sm:block" /> <em className="serif-metallic">Ideas I Explore.</em>
           </>
         }
-        description="Select any skill below to inspect the exact verified projects, certifications, and experience records connected to it—no arbitrary percentage bars."
-      />
+        description="Select any skill below to inspect the exact verified projects, certifications, and experience records connected to it—or see where it comes from academic coursework and self-study."
+      >
+        <div className="flex flex-wrap items-center gap-5 text-[11px] text-[var(--muted)]">
+          <span className="inline-flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+            <span>Linked to project, certificate, or experience ({linkedCount})</span>
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--muted)]/50" aria-hidden="true" />
+            <span>Academic / self-study ({totalSkills - linkedCount})</span>
+          </span>
+        </div>
+      </PageHeader>
 
       {/* Interactive Relationship Panel */}
       <section
@@ -144,19 +174,35 @@ export function SkillsPage() {
               <div className="mt-5 flex flex-wrap gap-2">
                 {group.skills.map((skill) => {
                   const active = selectedSkill === skill;
+                  const hasEvidence = evidenceLookup.get(skill) ?? false;
                   return (
                     <button
                       key={skill}
                       type="button"
                       onClick={() => setSelectedSkill(skill)}
                       aria-pressed={active}
-                      className={`rounded-md border px-3 py-1.5 text-xs transition-colors ${
+                      title={
+                        hasEvidence
+                          ? `${skill} — linked to verified portfolio evidence`
+                          : `${skill} — academic coursework / self-study`
+                      }
+                      className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs transition-colors ${
                         active
                           ? 'border-[var(--accent)] bg-[var(--accent)] font-medium text-[var(--accent-ink)]'
                           : 'border-[var(--line)] bg-white/[0.02] text-[var(--ink-soft)] hover:border-[var(--accent)] hover:text-[var(--ink)]'
                       }`}
                     >
-                      {skill}
+                      <span
+                        aria-hidden="true"
+                        className={`h-1.5 w-1.5 rounded-full ${
+                          active
+                            ? 'bg-[var(--accent-ink)]'
+                            : hasEvidence
+                              ? 'bg-[var(--accent)]'
+                              : 'bg-[var(--muted)]/45'
+                        }`}
+                      />
+                      <span>{skill}</span>
                     </button>
                   );
                 })}

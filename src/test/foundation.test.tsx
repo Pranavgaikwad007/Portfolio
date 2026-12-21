@@ -146,12 +146,20 @@ describe('Phase 1 homepage & navigation', () => {
     expect(await screen.findByText(new RegExp(`Copied ${profile.email}`))).toBeInTheDocument();
   });
 
-  it('renders project detail route and custom 404 route', () => {
+  it('renders project detail route and custom 404 route', async () => {
     const first = renderRoute('/projects/pramaansetu');
-    expect(screen.getByRole('heading', { level: 1, name: 'PramaanSetu' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'PramaanSetu' }),
+    ).toBeInTheDocument();
     first.unmount();
 
     renderRoute('/does-not-exist');
-    expect(screen.getByRole('heading', { level: 1, name: /Page not found/i })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: /Page not found/i }),
+    ).toBeInTheDocument();
+    expect(document.querySelector('meta[name="robots"]')).toHaveAttribute(
+      'content',
+      'noindex, nofollow',
+    );
   });
 });

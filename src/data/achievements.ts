@@ -8,6 +8,7 @@ export const achievements: Achievement[] = [
     category: 'Hackathon',
     recognition: 'National Finalist — 18th Rank (Top 50 of 1,052 Teams)',
     dateLabel: '5–16 November 2026',
+    // Verified certificate issue date (`ISSUED 2026-12-01` printed on certificate CIP-G89JJK).
     sortDate: '2026-12-01',
     year: 2026,
     team: 'Team Cipher',

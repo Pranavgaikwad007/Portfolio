@@ -8,7 +8,6 @@ export type AssetFormatSet = {
 
 export interface Profile {
   name: string;
-  legalNameNote: string;
   tagline: string;
   degree: string;
   specialization: string;

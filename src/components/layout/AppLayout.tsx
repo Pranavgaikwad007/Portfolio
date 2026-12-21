@@ -31,7 +31,7 @@ export function AppLayout() {
         className={
           isHome
             ? 'relative'
-            : 'mx-auto min-h-[70vh] max-w-[var(--container-max)] px-[var(--gutter)] pb-20 pt-32'
+            : 'mx-auto min-h-[70vh] max-w-[var(--container-max)] px-[var(--gutter)] pb-24 pt-28 sm:pb-20 sm:pt-32'
         }
       >
         <motion.div

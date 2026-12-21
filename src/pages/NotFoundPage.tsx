@@ -1,20 +1,34 @@
-import { Link } from 'react-router-dom';
-import { PlaceholderBadge } from '../components/ui/PlaceholderBadge';
+import { EditorialLink } from '../components/shared/EditorialLink';
+import { PageHeader } from '../components/shared/PageHeader';
 import { profile } from '../data';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export function NotFoundPage() {
-  useDocumentTitle(`404 — Page Not Found | ${profile.name}`);
+  useDocumentTitle(
+    `404 — Page Not Found | ${profile.name}`,
+    'The requested route could not be found in this portfolio.',
+    { noIndex: true },
+  );
+
   return (
-    <div className="space-y-4 py-12">
-      <PlaceholderBadge>404 · Route Not Found</PlaceholderBadge>
-      <h1 className="font-display text-6xl">Page not found.</h1>
-      <p className="text-sm text-[var(--muted)]">
-        The route you requested does not exist in this portfolio.
-      </p>
-      <Link to="/" className="inline-block text-sm text-[var(--accent)] underline">
-        Return Home →
-      </Link>
+    <div className="space-y-12 pb-12">
+      <PageHeader
+        index="404"
+        label="Route Not Found"
+        rightMeta="MISSING PAGE"
+        title={
+          <>
+            Page <em className="serif-metallic">not found.</em>
+          </>
+        }
+        description="The address you opened doesn’t match any route in this portfolio. Head back home or explore the verified project archive."
+      >
+        <div className="flex flex-wrap items-center gap-5">
+          <EditorialLink label="Return Home" to="/" variant="pill" />
+          <EditorialLink label="Explore Projects" to="/projects" />
+          <EditorialLink label="View Achievements" to="/achievements" />
+        </div>
+      </PageHeader>
     </div>
   );
 }

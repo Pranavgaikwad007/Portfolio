@@ -22,7 +22,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative border-t border-[var(--line)] bg-[var(--bg)] pb-10 pt-14">
+    <footer className="relative border-t border-[var(--line)] bg-[var(--bg)] pb-20 pt-14 sm:pb-10">
       <Container>
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>

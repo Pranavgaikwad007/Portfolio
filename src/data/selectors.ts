@@ -16,8 +16,12 @@ export interface SkillRelations {
 function normalize(str: string): string {
   return str
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/[^a-z0-9+#]+/g, ' ')
     .trim();
+}
+
+function escapeRegExp(str: string): string {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 const SKILL_ALIASES: Record<string, string[]> = {
@@ -59,7 +63,15 @@ function matchesToken(needle: string, haystack: string): boolean {
   const n = normalize(needle);
   const h = normalize(haystack);
   if (!n || !h) return false;
-  return h.includes(n) || n.includes(h);
+  if (n === h) return true;
+  const nBoundary = new RegExp(`(?:^|\\s)${escapeRegExp(n)}(?:\\s|$)`);
+  if (nBoundary.test(h)) return true;
+  // Allow concise haystack tokens (e.g., "tailwind" matching "tailwind css") only when >= 3 chars
+  if (h.length >= 3) {
+    const hBoundary = new RegExp(`(?:^|\\s)${escapeRegExp(h)}(?:\\s|$)`);
+    return hBoundary.test(n);
+  }
+  return false;
 }
 
 /**
@@ -81,15 +93,18 @@ export function getSkillRelations(skillName: string): SkillRelations {
   });
 
   const matchedExp = experience.filter((e) => {
-    const blob = `${e.role} ${e.summary} ${e.highlights.join(' ')}`;
-    return aliases.some((a) => normalize(blob).includes(normalize(a)));
+    const blob = normalize(`${e.role} ${e.summary} ${e.highlights.join(' ')}`);
+    return aliases.some((a) => {
+      const token = normalize(a);
+      return Boolean(token) && new RegExp(`(?:^|\\s)${escapeRegExp(token)}(?:\\s|$)`).test(blob);
+    });
   });
 
   const evidenceTags: string[] = [];
   if (matchedProjects.length > 0) evidenceTags.push('Used in projects');
   if (matchedCerts.length > 0) evidenceTags.push('Studied through certifications');
   if (matchedExp.length > 0) evidenceTags.push('Practical experience');
-  if (evidenceTags.length === 0) evidenceTags.push('Core coursework / learning');
+  if (evidenceTags.length === 0) evidenceTags.push('Academic / Self-study');
 
   return {
     projects: matchedProjects,

@@ -2,7 +2,6 @@ import type { Profile } from '../types/portfolio';
 
 export const profile: Profile = {
   name: 'Pranav Gaikwad',
-  legalNameNote: 'Pranav Sandip Gaikwad',
   tagline: 'Student by Profession. Builder by Passion.',
   degree: 'B.Tech Computer Science and Engineering',
   specialization: 'Artificial Intelligence and Machine Learning',

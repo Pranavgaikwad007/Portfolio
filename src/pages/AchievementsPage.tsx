@@ -185,8 +185,8 @@ export function AchievementsPage() {
               className="rounded-full border border-[var(--line)] bg-[var(--bg)] px-4 py-2 text-[12px] text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
             >
               <option value="featured">Sort: Featured</option>
-              <option value="newest">Sort: Most recent</option>
-              <option value="oldest">Sort: Oldest</option>
+              <option value="newest">Sort: Most recent (issued)</option>
+              <option value="oldest">Sort: Oldest (issued)</option>
               <option value="category">Sort: Category</option>
             </select>
           </div>

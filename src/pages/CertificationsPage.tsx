@@ -24,6 +24,16 @@ const CertificatePDFViewer = lazy(() =>
   })),
 );
 
+function formatScoreBadge(scoreLabel: string): string {
+  const [rawTier, rawNumeric] = scoreLabel.split('—').map((part) => part.trim());
+  if (rawTier && rawNumeric) {
+    const tier = rawTier.replace(/\s+Category$/i, '').trim();
+    const numeric = rawNumeric.replace(/\.00%$/, '%').trim();
+    return `${tier} · ${numeric}`;
+  }
+  return scoreLabel;
+}
+
 export function CertificationsPage() {
   useDocumentTitle(
     `${profile.name} | Certifications`,
@@ -226,7 +236,7 @@ export function CertificationsPage() {
                     </span>
                     {cert.scoreLabel && (
                       <span className="font-mono-label absolute right-3 top-3 rounded-full border border-[var(--accent)]/60 bg-[var(--accent)]/15 px-2.5 py-1 text-[8.5px] text-[var(--accent)] backdrop-blur-md">
-                        Gold · 87%
+                        {formatScoreBadge(cert.scoreLabel)}
                       </span>
                     )}
                   </button>

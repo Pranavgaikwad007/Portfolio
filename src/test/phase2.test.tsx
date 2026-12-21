@@ -62,31 +62,42 @@ describe('Phase 2 certificate & affiliation integrity', () => {
     expect(rel.certifications.some((c) => c.slug === 'cisco-python-essentials-1-2026')).toBe(true);
     expect(rel.experience.some((e) => e.id === 'cisco-aicte-ai-internship')).toBe(true);
   });
+
+  it('uses word-boundary skill matching so C, C++, and Java do not false-match React or JavaScript', () => {
+    for (const academic of ['C', 'C++', 'Java', 'Kotlin']) {
+      const rel = getSkillRelations(academic);
+      expect(rel.projects, `${academic} should not false-match projects`).toHaveLength(0);
+      expect(rel.certifications, `${academic} should not false-match certs`).toHaveLength(0);
+      expect(rel.evidenceTags).toEqual(['Academic / Self-study']);
+    }
+  });
 });
 
 describe('Phase 2 dedicated pages & interactive features', () => {
-  it('renders /about with education, tagline, and portrait', () => {
+  it('renders /about with education, tagline, and portrait', async () => {
     renderRoute('/about');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Beyond the Code/i);
+    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent(/Beyond the Code/i);
     expect(
       screen.getAllByText(/MIT Academy of Engineering, Alandi, Pune/i).length,
     ).toBeGreaterThanOrEqual(1);
     expect(screen.getByAltText(profile.portrait.alt)).toBeInTheDocument();
   });
 
-  it('renders /experience with Cisco internship, ASTRA, AlgoVeda, and AgentCraft', () => {
+  it('renders /experience with Cisco internship, ASTRA, AlgoVeda, and AgentCraft', async () => {
     renderRoute('/experience');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Real-World Experience/i);
+    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent(
+      /Real-World Experience/i,
+    );
     expect(screen.getByText(/Artificial Intelligence Virtual Intern/i)).toBeInTheDocument();
     expect(screen.getAllByText(/ASTRA Student Association/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/AlgoVeda MITAOE/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/AgentCraft 2026/i).length).toBeGreaterThanOrEqual(1);
   });
 
-  it('renders /projects with all 7 approved projects, live filtering, and empty state', () => {
+  it('renders /projects with all 7 approved projects, live filtering, and empty state', async () => {
     renderRoute('/projects');
     for (const p of projects) {
-      expect(screen.getByRole('heading', { name: p.title })).toBeInTheDocument();
+      expect(await screen.findByRole('heading', { name: p.title })).toBeInTheDocument();
     }
 
     fireEvent.change(screen.getByLabelText(/Search projects/i), {
@@ -97,9 +108,9 @@ describe('Phase 2 dedicated pages & interactive features', () => {
     expect(screen.getByText(/Showing/i)).toHaveTextContent('Showing 7 of 7 projects');
   });
 
-  it('filters /achievements accurately by category and search', () => {
+  it('filters /achievements accurately by category and search', async () => {
     renderRoute('/achievements');
-    expect(screen.getByText(/Showing/i)).toHaveTextContent('Showing 15 of 15 achievements');
+    expect(await screen.findByText(/Showing/i)).toHaveTextContent('Showing 15 of 15 achievements');
 
     fireEvent.click(screen.getByRole('button', { name: /Datathons/i }));
     expect(screen.getByText(/Showing/i)).toHaveTextContent('Showing 1 of 15 achievements');
@@ -112,9 +123,11 @@ describe('Phase 2 dedicated pages & interactive features', () => {
     ).toBeInTheDocument();
   });
 
-  it('filters /certifications by issuer, skill, and search', () => {
+  it('filters /certifications by issuer, skill, and search', async () => {
     renderRoute('/certifications');
-    expect(screen.getByText(/Showing/i)).toHaveTextContent('Showing 13 of 13 certifications');
+    expect(await screen.findByText(/Showing/i)).toHaveTextContent(
+      'Showing 13 of 13 certifications',
+    );
 
     fireEvent.click(screen.getByRole('button', { name: /Anthropic/i }));
     expect(screen.getByText(/Showing/i)).toHaveTextContent('Showing 4 of 13 certifications');
@@ -125,9 +138,9 @@ describe('Phase 2 dedicated pages & interactive features', () => {
     expect(screen.getByText(/Showing/i)).toHaveTextContent('Showing 1 of 13 certifications');
   });
 
-  it('switches interactive skill relationships on /skills', () => {
+  it('switches interactive skill relationships on /skills', async () => {
     renderRoute('/skills');
-    expect(screen.getByRole('heading', { level: 2, name: 'Python' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 2, name: 'Python' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Solidity' }));
     expect(screen.getByRole('heading', { level: 2, name: 'Solidity' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'PramaanSetu' })).toBeInTheDocument();
@@ -138,6 +151,7 @@ describe('Phase 2 dedicated pages & interactive features', () => {
     Object.assign(navigator, { clipboard: { writeText } });
 
     renderRoute('/contact');
+    expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument();
     expect(screen.queryByText(/\+91[\s-]?\d{5}[\s-]?\d{5}/)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Copy email address/i }));
     expect(writeText).toHaveBeenCalledWith(profile.email);

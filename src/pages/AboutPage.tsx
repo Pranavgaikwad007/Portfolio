@@ -114,21 +114,43 @@ export function AboutPage() {
 
             <div className="grid grid-cols-2 gap-6 border-t border-[var(--line)] pt-6 sm:grid-cols-3">
               <div>
-                <p className="font-display text-3xl text-[var(--ink)]">{stats.totalProjects}</p>
+                <p className="font-display inline-flex items-baseline text-3xl text-[var(--ink)] tabular-nums">
+                  <span>{stats.totalProjects}</span>
+                  <span
+                    aria-hidden="true"
+                    className="ml-[0.03em] text-[0.76em] text-[var(--accent)]"
+                  >
+                    +
+                  </span>
+                </p>
                 <p className="font-mono-label mt-1 text-[9px] text-[var(--muted)]">
                   Approved projects
                 </p>
               </div>
               <div>
-                <p className="font-display text-3xl text-[var(--ink)]">
-                  {stats.totalUniqueCertificates}
+                <p className="font-display inline-flex items-baseline text-3xl text-[var(--ink)] tabular-nums">
+                  <span>{stats.totalUniqueCertificates}</span>
+                  <span
+                    aria-hidden="true"
+                    className="ml-[0.03em] text-[0.76em] text-[var(--accent)]"
+                  >
+                    +
+                  </span>
                 </p>
                 <p className="font-mono-label mt-1 text-[9px] text-[var(--muted)]">
                   Unique certificates
                 </p>
               </div>
               <div>
-                <p className="font-display text-3xl text-[var(--ink)]">{stats.totalHackathons}</p>
+                <p className="font-display inline-flex items-baseline text-3xl text-[var(--ink)] tabular-nums">
+                  <span>{stats.totalHackathons}</span>
+                  <span
+                    aria-hidden="true"
+                    className="ml-[0.03em] text-[0.76em] text-[var(--accent)]"
+                  >
+                    +
+                  </span>
+                </p>
                 <p className="font-mono-label mt-1 text-[9px] text-[var(--muted)]">
                   Hackathons &amp; datathons
                 </p>
