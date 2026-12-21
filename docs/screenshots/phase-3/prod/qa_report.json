@@ -1,0 +1,222 @@
+{
+  "base": "https://pranavgaikwad-portfolio.vercel.app",
+  "routes": {
+    "/": {
+      "title": "Pranav Gaikwad \u2014 Student by Profession. Builder by Passion.",
+      "description": "Portfolio of Pranav Gaikwad, a second-year AI and Machine Learning engineering student showcasing projects, hackathons, certifications and technical experience.",
+      "canonical": "https://pranavgaikwad-portfolio.vercel.app/",
+      "ogTitle": "Pranav Gaikwad \u2014 Student by Profession. Builder by Passion.",
+      "ogUrl": "https://pranavgaikwad-portfolio.vercel.app/",
+      "ogImage": "https://pranavgaikwad-portfolio.vercel.app/assets/profile/og-preview.jpg",
+      "twitterCard": "summary_large_image",
+      "robots": null,
+      "ldOk": true,
+      "h1": "Pranav Gaikwad",
+      "overflowX": 0,
+      "ready": true
+    },
+    "/about": {
+      "title": "Pranav Gaikwad | About",
+      "description": "About Pranav Gaikwad \u2014 second-year B.Tech CSE (AI/ML) student at MIT Academy of Engineering, Pune building practical AI and full-stack software.",
+      "canonical": "https://pranavgaikwad-portfolio.vercel.app/about",
+      "ogTitle": "Pranav Gaikwad | About",
+      "ogUrl": "https://pranavgaikwad-portfolio.vercel.app/about",
+      "ogImage": "https://pranavgaikwad-portfolio.vercel.app/assets/profile/og-preview.jpg",
+      "twitterCard": "summary_large_image",
+      "robots": null,
+      "ldOk": true,
+      "h1": "Beyond the Code. Into Possibility.",
+      "overflowX": 0,
+      "ready": true
+    },
+    "/projects": {
+      "title": "Pranav Gaikwad | Projects",
+      "description": "Explore all seven approved engineering projects by Pranav Gaikwad spanning AI/ML, blockchain verification, healthcare tech, and full-stack web systems.",
+      "canonical": "https://pranavgaikwad-portfolio.vercel.app/projects",
+      "ogTitle": "Pranav Gaikwad | Projects",
+      "ogUrl": "https://pranavgaikwad-portfolio.vercel.app/projects",
+      "ogImage": "https://pranavgaikwad-portfolio.vercel.app/assets/profile/og-preview.jpg",
+      "twitterCard": "summary_large_image",
+      "robots": null,
+      "ldOk": true,
+      "h1": "Selected Builds. Real Systems.",
+      "overflowX": 0,
+      "ready": true
+    },
+    "/projects/superrr-selector": {
+      "title": "SupeRR Selector | Pranav Gaikwad",
+      "description": "End-to-end machine learning and sports analytics platform identifying the most reliable T20 batters and bowlers under high-pressure match situations using zero-leakage pre-delivery modeling.",
+      "canonical": "https://pranavgaikwad-portfolio.vercel.app/projects/superrr-selector",
+      "ogTitle": "SupeRR Selector | Pranav Gaikwad",
+      "ogUrl": "https://pranavgaikwad-portfolio.vercel.app/projects/superrr-selector",
+      "ogImage": "https://pranavgaikwad-portfolio.vercel.app/assets/profile/og-preview.jpg",
+      "twitterCard": "summary_large_image",
+      "robots": null,
+      "ldOk": true,
+      "h1": "SupeRR Selector",
+      "overflowX": 0,
+      "ready": true
+    },
+    "/projects/pramaansetu": {
+      "title": "PramaanSetu | Pranav Gaikwad",
+      "description": "Blockchain-backed medical report verification and consent-driven sharing platform enabling hospitals to anchor privacy-preserving cryptographic commitments while keeping sensitive clinical data off-chain.",
+      "canonical": "https://pranavgaikwad-portfolio.vercel.app/projects/pramaansetu",
+      "ogTitle": "PramaanSetu | Pranav Gaikwad",
+      "ogUrl": "https://pranavgaikwad-portfolio.vercel.app/projects/pramaansetu",
+      "ogImage": "https://pranavgaikwad-portfolio.vercel.app/assets/profile/og-preview.jpg",
+      "twitterCard": "summary_large_image",
+      "robots": null,
+      "ldOk": true,
+      "h1": "PramaanSetu",
+      "overflowX": 0,
+      "ready": true
+    },
+    "/achievements": {
+      "title": "Pranav Gaikwad | Hackathons and Achievements",
+      "description": "All 15 verified hackathons, datathons, competitions, and internship credentials earned by Pranav Gaikwad.",
+      "canonical": "https://pranavgaikwad-portfolio.vercel.app/achievements",
+      "ogTitle": "Pranav Gaikwad | Hackathons and Achievements",
+      "ogUrl": "https://pranavgaikwad-portfolio.vercel.app/achievements",
+      "ogImage": "https://pranavgaikwad-portfolio.vercel.app/assets/profile/og-preview.jpg",
+      "twitterCard": "summary_large_image",
+      "robots": null,
+      "ldOk": true,
+      "h1": "Built Through Challenges. Recognized Along the Way.",
+      "overflowX": 0,
+      "ready": true
+    },
+    "/certifications": {
+      "title": "Pranav Gaikwad | Certifications",
+      "description": "All 13 verified course and assessment certifications earned by Pranav Gaikwad from Cisco, Anthropic, IBM SkillsBuild, NASSCOM, and CII.",
+      "canonical": "https://pranavgaikwad-portfolio.vercel.app/certifications",
+      "ogTitle": "Pranav Gaikwad | Certifications",
+      "ogUrl": "https://pranavgaikwad-portfolio.vercel.app/certifications",
+      "ogImage": "https://pranavgaikwad-portfolio.vercel.app/assets/profile/og-preview.jpg",
+      "twitterCard": "summary_large_image",
+      "robots": null,
+      "ldOk": true,
+      "h1": "Learning Never Stops.",
+      "overflowX": 0,
+      "ready": true
+    },
+    "/experience": {
+      "title": "Pranav Gaikwad | Experience",
+      "description": "Verified virtual internship, student association involvement, club membership, and hackathon organizing experience of Pranav Gaikwad.",
+      "canonical": "https://pranavgaikwad-portfolio.vercel.app/experience",
+      "ogTitle": "Pranav Gaikwad | Experience",
+      "ogUrl": "https://pranavgaikwad-portfolio.vercel.app/experience",
+      "ogImage": "https://pranavgaikwad-portfolio.vercel.app/assets/profile/og-preview.jpg",
+      "twitterCard": "summary_large_image",
+      "robots": null,
+      "ldOk": true,
+      "h1": "Where Learning Meets Real-World Experience.",
+      "overflowX": 0,
+      "ready": true
+    },
+    "/skills": {
+      "title": "Pranav Gaikwad | Technical Skills",
+      "description": "Technical skills of Pranav Gaikwad mapped directly to verified projects, certifications, and practical experience\u2014no fabricated proficiency scores.",
+      "canonical": "https://pranavgaikwad-portfolio.vercel.app/skills",
+      "ogTitle": "Pranav Gaikwad | Technical Skills",
+      "ogUrl": "https://pranavgaikwad-portfolio.vercel.app/skills",
+      "ogImage": "https://pranavgaikwad-portfolio.vercel.app/assets/profile/og-preview.jpg",
+      "twitterCard": "summary_large_image",
+      "robots": null,
+      "ldOk": true,
+      "h1": "Tools I Use. Skills I Build. Ideas I Explore.",
+      "overflowX": 0,
+      "ready": true
+    },
+    "/contact": {
+      "title": "Pranav Gaikwad | Contact",
+      "description": "Connect with Pranav Gaikwad via email, GitHub, LinkedIn, or Instagram.",
+      "canonical": "https://pranavgaikwad-portfolio.vercel.app/contact",
+      "ogTitle": "Pranav Gaikwad | Contact",
+      "ogUrl": "https://pranavgaikwad-portfolio.vercel.app/contact",
+      "ogImage": "https://pranavgaikwad-portfolio.vercel.app/assets/profile/og-preview.jpg",
+      "twitterCard": "summary_large_image",
+      "robots": null,
+      "ldOk": true,
+      "h1": "Have an Idea? Let\u2019s Make It Happen.",
+      "overflowX": 0,
+      "ready": true
+    },
+    "/does-not-exist": {
+      "title": "404 \u2014 Page Not Found | Pranav Gaikwad",
+      "description": "The requested route could not be found in this portfolio.",
+      "canonical": null,
+      "ogTitle": "404 \u2014 Page Not Found | Pranav Gaikwad",
+      "ogUrl": "https://pranavgaikwad-portfolio.vercel.app/",
+      "ogImage": "https://pranavgaikwad-portfolio.vercel.app/assets/profile/og-preview.jpg",
+      "twitterCard": "summary_large_image",
+      "robots": "noindex, nofollow",
+      "ldOk": true,
+      "h1": "Page not found.",
+      "overflowX": 0,
+      "ready": true
+    }
+  },
+  "widths": {
+    "1920": {
+      "overflowX": 0,
+      "pillFooterOverlap": false
+    },
+    "1440": {
+      "overflowX": 0,
+      "pillFooterOverlap": false
+    },
+    "1280": {
+      "overflowX": 0,
+      "pillFooterOverlap": false
+    },
+    "1024": {
+      "overflowX": 0,
+      "pillFooterOverlap": false
+    },
+    "768": {
+      "overflowX": 0,
+      "pillFooterOverlap": false
+    },
+    "430": {
+      "overflowX": 0,
+      "pillFooterOverlap": false
+    },
+    "390": {
+      "overflowX": 0,
+      "pillFooterOverlap": false
+    },
+    "375": {
+      "overflowX": 0,
+      "pillFooterOverlap": false
+    },
+    "360": {
+      "overflowX": 0,
+      "pillFooterOverlap": false
+    }
+  },
+  "interactions": {
+    "achievements_sort_options": [
+      "Sort: Featured",
+      "Sort: Most recent (issued)",
+      "Sort: Oldest (issued)",
+      "Sort: Category"
+    ],
+    "nasscom_gold_badge": true,
+    "skills_meta": "29 OF 40 DIRECTLY LINKED",
+    "skills_academic_label": true,
+    "constellation_cards": 8,
+    "motion_off_hidden": 0
+  },
+  "console_errors": [],
+  "broken_images": [
+    {
+      "route": "/",
+      "broken": [
+        "/assets/profiles/github-profile.webp",
+        "/assets/profiles/linkedin-profile.webp",
+        "/assets/profiles/unstop-profile.webp",
+        "/assets/profiles/chess-profile.webp"
+      ]
+    }
+  ]
+}
