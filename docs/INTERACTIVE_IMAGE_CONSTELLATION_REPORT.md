@@ -1,0 +1,59 @@
+# Interactive 3D Floating Image Constellation Report
+
+**Workspace:** `D:\Pranav_Portfolio`  
+**Live Production URL:** `https://pranavgaikwad-portfolio.vercel.app/`  
+**GitHub Repository:** `https://github.com/Pranavgaikwad007/Portfolio` (`main`)  
+**Feature Commit (Auto-Deployed on Vercel):** `cc254c0` (`feat: replace wave field with interactive 3D floating image constellation`)  
+**Status:** **Completed — Verified Locally & Live in Production**
+
+---
+
+## 1. Uploaded Image Inspection, Privacy Redaction & Mapping
+
+All four uploaded images were visually inspected before optimization and integration under `public/assets/profiles/`:
+
+| Platform | Original Uploaded File | Prepared Public Assets | Resolution & Size | Privacy Check |
+| :--- | :--- | :--- | :---: | :--- |
+| **GitHub** (`CODE`) | `media_1797862904954_0f427618.jpg` | `github-profile.{webp,avif}` | `1024×490` (`39.6 KB` / `29.8 KB`) | Clean — public profile email & LinkedIn link only |
+| **LinkedIn** (`NETWORK`) | `media_1797862904955_f468dd38.jpg` | `linkedin-profile.{webp,avif}` | `990×607` (`51.0 KB` / `34.2 KB`) | Clean — public profile info only |
+| **Unstop** (`ARENA`) | `media_1797862904890_bf327f66.jpg` | `unstop-profile.{webp,avif}` | `1024×435` *(cropped)* | **🚨 PII Caught & Removed:** Permanently cropped bottom `27.5%` to completely remove **Personal Details / personal phone number** and the ad banner before saving. Visually verified zero sensitive pixels remain. |
+| **Chess.com** (`FOCUS`) | `media_1797862904842_f59bcc63.png` | `chess-profile.{webp,avif}` | `1024×535` (`17.5 KB` / `12.4 KB`) | Clean — public ratings & 58-day streak only |
+
+> Zero fake screenshots were generated. The existing About/Perspective section layout and typography were preserved.
+
+---
+
+## 2. Implementation (`src/components/home/ImageConstellation.tsx`)
+
+Cleanly replaced the Canvas `InteractiveWaveField` inside `src/components/home/Perspective.tsx` with **`ImageConstellation`**:
+
+1. **Balanced 3D Constellation (`perspective: 1100px`, `preserve-3d`):** Four floating dark-glass framed cards at distinct depths (`depth: 0.78–1.35`), subtle resting tilts (`-3°`, `3.5°`, `2.2°`, `-2.4°`), fine hairlines, rounded corners, and deep natural shadows. Preserves original screenshot aspect ratios (`object-cover object-top` in cards, `object-contain` when expanded).
+2. **Gentle Automatic Float (GPU-only):** Independent CSS keyframe cycles (`constellation-float-a/b/c/d`, `6.8s–9.2s`) translating gently with subtle tilt. Automatically paused when scrolled outside the viewport (`IntersectionObserver`) or when a card is expanded.
+3. **Spring-Damped Cursor 3D Tilt & Spotlight (Desktop):** `useMotionValue` + `useSpring` rotates the stage (`rotateX: ±6°`, `rotateY: ±8°`) and shifts cards proportionally to depth (`px/py` parallax + per-card tilt). Terracotta radial cursor spotlight tracks pointer via CSS variables (`--cx`/`--cy`) with zero React re-renders.
+4. **Click-to-Focus & Expand:** Clicking any card opens a sleek blurred focus spotlight overlay inside the Structure box preserving full aspect ratio (`object-contain`), dimming background cards, and offering Prev/Next arrows, Close (`×`), backdrop click, and keyboard support (`Escape`, `ArrowLeft`, `ArrowRight`).
+5. **Responsive Mobile Layout (`< 640px`):** Renders a clean 2×2 tap-to-inspect grid with zero overlap, zero hover dependency, and `"Tap any card to inspect"` hint.
+6. **Motion OFF & `prefers-reduced-motion`:** Freezes floating keyframes (`animation: none`), disables pointer tilt/parallax, renders a crisp static 3D collage, and keeps click-to-focus fully usable.
+
+---
+
+## 3. Test, Build & Live Production QA (`https://pranavgaikwad-portfolio.vercel.app/`)
+
+- **Local Checks:** `format:check`, `typecheck`, `lint`, `test` (`22/22` passed; zero Canvas jsdom warnings), and `build` (`8.96s` / `11.66s` after spacing polish) all exited `0`.
+- **Live Vercel Production Checks (`cc254c0`):**
+  - `imgs_loaded`: **`4 / 4`** (`GitHub 1024×490`, `LinkedIn 990×607`, `Unstop 1024×435` sanitized, `Chess.com 1024×535`)
+  - `float_running`: **`4`** independent floating cards active
+  - `tilt_changed`: **`true`** (spring 3D cursor tilt verified via CDP mouse event)
+  - `focus_opened`: **`"Focused preview: GitHub"`**
+  - `focus_switched`: **`"Focused preview: LinkedIn"`**
+  - `focus_closed`: **`true`** (`Escape` closes cleanly)
+  - `motion_off`: `dm: "off"`, **`floatRunning: 0`**, **`hiddenCount: 0`**
+  - Horizontal overflow across **`1920, 1440, 1280, 1024, 768, 430, 390, 360` px**: **`0 px`** on every width
+  - Console errors / runtime exceptions: **`0` / `0`**
+- **Screenshots Saved:** `docs/screenshots/constellation/` (`local-*.png` & `prod-*.png`).
+
+---
+
+## 4. Remaining Notes
+
+- **Verification artifact format:** Multi-stage PNG screenshots captured across default, tilted, focused (`GitHub` & `LinkedIn`), `MOTION OFF`, and `390px` mobile states (no `.mp4`/`.webm` video recording generated by headless CDP).
+- **Existing site features untouched:** Primary domain `https://pranavgaikwad-portfolio.vercel.app/`, `308` redirect from `portfolio-green-ten-19.vercel.app`, GitHub About URL, Intro curtain, Hero portrait reveal, equal 4-column project cards (6 real screenshots + `SafeRide AI` honest fallback), 28 certificates, and PDF viewer all remain intact.
