@@ -36,6 +36,6 @@ export const BACKGROUND_AUDIO_CONFIG: BackgroundAudioConfig = {
   defaultVolume: 0.12,
   fadeInMs: 900,
   fadeOutMs: 180,
-  assetBundled: false,
+  assetBundled: true,
   storageKey: 'pg-music-pref',
 };

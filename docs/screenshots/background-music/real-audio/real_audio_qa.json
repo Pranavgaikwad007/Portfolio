@@ -1,0 +1,136 @@
+{
+  "initial": {
+    "totalConstructedDevStrictMode": 2,
+    "firstReleasedSrc": null,
+    "domAudioCount": 0,
+    "status": "off",
+    "paused": true,
+    "preload": "none",
+    "srcAttr": null,
+    "loop": true,
+    "volume": 0
+  },
+  "playing": {
+    "status": "playing",
+    "ariaPressed": "true",
+    "tooltip": "Playing: Cornfield Chase \u2014 click to pause",
+    "eqBarsCount": 3,
+    "paused": false,
+    "src": "http://127.0.0.1:5173/assets/audio/cornfield-chase.mp3",
+    "duration": 60.244188,
+    "currentTime": 1.045321,
+    "volume": 0.12,
+    "readyState": 4,
+    "loop": true,
+    "error": null,
+    "vol_mid_fade_280ms": 0.033163946672075055
+  },
+  "playback_advances": {
+    "t1": 1.045,
+    "t2": 2.284,
+    "advanced": true
+  },
+  "spa_navigation_checks": [
+    {
+      "path": "/about",
+      "status": "playing",
+      "paused": false,
+      "activeInstances": 1,
+      "time": 2.75
+    },
+    {
+      "path": "/projects",
+      "status": "playing",
+      "paused": false,
+      "activeInstances": 1,
+      "time": 3.22
+    },
+    {
+      "path": "/projects/pramaansetu",
+      "status": "playing",
+      "paused": false,
+      "activeInstances": 1,
+      "time": 3.7
+    },
+    {
+      "path": "/achievements",
+      "status": "playing",
+      "paused": false,
+      "activeInstances": 1,
+      "time": 4.17
+    },
+    {
+      "path": "/certifications",
+      "status": "playing",
+      "paused": false,
+      "activeInstances": 1,
+      "time": 4.63
+    },
+    {
+      "path": "/experience",
+      "status": "playing",
+      "paused": false,
+      "activeInstances": 1,
+      "time": 5.1
+    },
+    {
+      "path": "/skills",
+      "status": "playing",
+      "paused": false,
+      "activeInstances": 1,
+      "time": 5.56
+    },
+    {
+      "path": "/contact",
+      "status": "playing",
+      "paused": false,
+      "activeInstances": 1,
+      "time": 6.03
+    },
+    {
+      "modalOpen": true,
+      "path": "/achievements",
+      "status": "playing",
+      "paused": false,
+      "activeInstances": 1,
+      "time": 7.31
+    }
+  ],
+  "pause_resume": {
+    "paused": {
+      "status": "paused",
+      "paused": true,
+      "volume": 0,
+      "time": 7.840005,
+      "time_before_pause": 7.612613,
+      "stayed_paused": true
+    },
+    "resumed": {
+      "status": "playing",
+      "paused": false,
+      "volume": 0.12,
+      "time": 9.049539
+    }
+  },
+  "loop_check": {
+    "paused": false,
+    "currentTime": 0.745104,
+    "duration": 60.244188,
+    "looped": true
+  },
+  "after_reload": {
+    "savedPref": "on",
+    "status": "off",
+    "paused": true,
+    "ariaLabel": "Play background music (click to resume)"
+  },
+  "mobile_375": {
+    "status": "playing",
+    "paused": false,
+    "volume": 0.12,
+    "eqBars": 3,
+    "overflowX": 0,
+    "pillsOverlap": false
+  },
+  "qa_errors": []
+}
