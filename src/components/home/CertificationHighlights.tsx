@@ -1,4 +1,5 @@
 import { certifications, getPortfolioStats } from '../../data';
+import { Reveal } from '../animations/Reveal';
 import { CertificatePreview } from '../certificates/CertificatePreview';
 import { Container } from '../shared/Container';
 import { EditorialLink } from '../shared/EditorialLink';
@@ -38,13 +39,13 @@ export function CertificationHighlights() {
             }
             description="Selected coursework and assessments from Cisco Networking Academy, Anthropic, IBM SkillsBuild, NASSCOM, and CII. Sensitive personal fields are permanently redacted on public copies."
           />
-          <div className="shrink-0 lg:pb-2">
+          <Reveal delay={0.18} y={18} className="shrink-0 lg:pb-2">
             <EditorialLink
               label={`View All Certifications (${stats.totalCertifications})`}
               to="/certifications"
               variant="pill"
             />
-          </div>
+          </Reveal>
         </div>
 
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

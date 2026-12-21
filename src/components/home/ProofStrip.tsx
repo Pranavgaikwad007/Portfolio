@@ -46,7 +46,7 @@ export function ProofStrip() {
       <Container>
         <div className="grid grid-cols-2 gap-x-8 gap-y-8 py-9 md:grid-cols-4 md:gap-x-10">
           {items.map((item, idx) => (
-            <Reveal key={item.label} delay={idx * 0.05} y={14}>
+            <Reveal key={item.label} delay={idx * 0.08} y={24} scale={0.96}>
               <div className="space-y-1">
                 <p className="font-display inline-flex items-baseline text-[clamp(32px,3.2vw,46px)] leading-none tracking-[-0.03em] text-[var(--ink)] tabular-nums">
                   <span>{item.value}</span>

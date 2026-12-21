@@ -18,25 +18,25 @@ export function HomePage() {
     <>
       <Hero />
       <ProofStrip />
-      <ScrollChapter>
+      <ScrollChapter endOffset="start 50%">
         <Perspective />
       </ScrollChapter>
-      <ScrollChapter>
+      <ScrollChapter endOffset="start 50%">
         <SelectedWork />
       </ScrollChapter>
-      <ScrollChapter>
+      <ScrollChapter endOffset="start 50%">
         <FeaturedAchievements />
       </ScrollChapter>
-      <ScrollChapter>
+      <ScrollChapter endOffset="start 50%">
         <CertificationHighlights />
       </ScrollChapter>
-      <ScrollChapter>
+      <ScrollChapter endOffset="start 66%">
         <OrganizationShowcase />
       </ScrollChapter>
-      <ScrollChapter>
+      <ScrollChapter endOffset="start 66%">
         <ExperiencePreview />
       </ScrollChapter>
-      <ScrollChapter>
+      <ScrollChapter endOffset="start 76%">
         <ContactSection />
       </ScrollChapter>
     </>

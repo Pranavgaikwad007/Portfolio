@@ -98,27 +98,51 @@ html[data-motion='off'] * {
 }
 
 html[data-motion='off'] .motion-chapter,
-html[data-motion='off'] .hero-parallax-layer {
+html[data-motion='off'] .hero-parallax-layer,
+html[data-motion='off'] .motion-reveal,
+html[data-motion='off'] .motion-line {
   opacity: 1 !important;
   transform: none !important;
+  clip-path: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:not([data-motion='on']) {
     scroll-behavior: auto;
   }
-  *,
-  *::before,
-  *::after {
+  html:not([data-motion='on']) *,
+  html:not([data-motion='on']) *::before,
+  html:not([data-motion='on']) *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .motion-chapter,
-  .hero-parallax-layer {
+  html:not([data-motion='on']) .motion-chapter,
+  html:not([data-motion='on']) .hero-parallax-layer,
+  html:not([data-motion='on']) .motion-reveal,
+  html:not([data-motion='on']) .motion-line {
     opacity: 1 !important;
     transform: none !important;
+    clip-path: none !important;
   }
+}
+
+/* Subtle Hero scroll cue animation */
+@keyframes scroll-cue-pulse {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(6px) scaleY(1.08);
+    opacity: 1;
+  }
+}
+
+.scroll-cue-line {
+  transform-origin: top center;
+  animation: scroll-cue-pulse 2.4s var(--ease-editorial) infinite;
 }
 
 /* Reusable Utility Classes */
@@ -303,7 +327,7 @@ html[data-motion='off'] .org-marquee-track {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .org-marquee-track {
+  html:not([data-motion='on']) .org-marquee-track {
     animation: none;
     flex-wrap: wrap;
     width: 100%;

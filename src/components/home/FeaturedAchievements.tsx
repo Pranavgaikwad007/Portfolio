@@ -1,5 +1,6 @@
 import { achievements, certifications, getPortfolioStats } from '../../data';
 import { FeaturedAchievement } from '../achievements/FeaturedAchievement';
+import { Reveal } from '../animations/Reveal';
 import { Container } from '../shared/Container';
 import { EditorialLink } from '../shared/EditorialLink';
 import { SectionHeading } from '../shared/SectionHeading';
@@ -33,13 +34,13 @@ export function FeaturedAchievements() {
             }
             description="Selected highlights from national hackathons, design competitions, and verified assessments — displayed with sanitized original certificates."
           />
-          <div className="shrink-0 lg:pb-2">
+          <Reveal delay={0.18} y={18} className="shrink-0 lg:pb-2">
             <EditorialLink
               label={`View All Achievements (${stats.totalAchievements})`}
               to="/achievements"
               variant="pill"
             />
-          </div>
+          </Reveal>
         </div>
 
         <div className="mt-14 grid gap-6 md:grid-cols-2">

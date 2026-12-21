@@ -24,9 +24,9 @@ export function ExperiencePreview() {
               </>
             }
           />
-          <div className="shrink-0 lg:pb-2">
+          <Reveal delay={0.18} y={18} className="shrink-0 lg:pb-2">
             <EditorialLink label="View full experience" to="/experience" />
-          </div>
+          </Reveal>
         </div>
 
         <ol className="mt-14 divide-y divide-[var(--line)] border-y border-[var(--line)]">

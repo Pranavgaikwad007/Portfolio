@@ -1,6 +1,6 @@
-import { MotionConfig } from 'motion/react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AppLayout } from './components/layout/AppLayout';
+import { MotionProvider } from './context/MotionContext';
 import { AboutPage } from './pages/AboutPage';
 import { AchievementsPage } from './pages/AchievementsPage';
 import { CertificationsPage } from './pages/CertificationsPage';
@@ -33,10 +33,10 @@ export function AppRoutes() {
 
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionProvider>
       <BrowserRouter>
         <AppRoutes />
       </BrowserRouter>
-    </MotionConfig>
+    </MotionProvider>
   );
 }

@@ -1,5 +1,8 @@
 import { ArrowUpRight } from 'lucide-react';
+import { motion, useScroll, useSpring, useTransform } from 'motion/react';
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { useMotionPreference } from '../../context/MotionContext';
 import type { Project } from '../../types/portfolio';
 import { Reveal } from '../animations/Reveal';
 import { EditorialLink } from '../shared/EditorialLink';
@@ -13,26 +16,43 @@ interface FeaturedProjectProps {
 export function ProjectMedia({
   project,
   className = '',
+  parallax = false,
 }: {
   project: Project;
   className?: string;
+  parallax?: boolean;
 }) {
+  const { enabled } = useMotionPreference();
+  const frameRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: frameRef,
+    offset: ['start end', 'end start'],
+  });
+  const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.3 });
+  const imgY = useTransform(smooth, [0, 1], [-10, 10]);
+
   if (project.screenshot) {
     return (
       <div
+        ref={frameRef}
         className={`project-media-frame relative aspect-[16/10] w-full overflow-hidden border border-[var(--line)] bg-[#080808] transition-colors duration-300 group-hover:border-[var(--line-strong)] ${className}`}
       >
-        <OptimizedImage
-          avif={project.screenshot.avif}
-          webp={project.screenshot.webp}
-          alt={project.screenshot.alt}
-          width={project.screenshot.width}
-          height={project.screenshot.height}
-          loading="lazy"
-          className={`h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-editorial)] group-hover:scale-[1.035] ${
-            project.screenshot.objectPosition === 'center' ? 'object-center' : 'object-top'
-          }`}
-        />
+        <motion.div
+          style={parallax && enabled ? { y: imgY, scale: 1.07 } : undefined}
+          className="hero-parallax-layer h-full w-full will-change-transform"
+        >
+          <OptimizedImage
+            avif={project.screenshot.avif}
+            webp={project.screenshot.webp}
+            alt={project.screenshot.alt}
+            width={project.screenshot.width}
+            height={project.screenshot.height}
+            loading="lazy"
+            className={`h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-editorial)] group-hover:scale-[1.035] ${
+              project.screenshot.objectPosition === 'center' ? 'object-center' : 'object-top'
+            }`}
+          />
+        </motion.div>
         {/* Subtle bottom scrim to keep editorial card framing cohesive on #030303 */}
         <div
           aria-hidden="true"
@@ -55,6 +75,7 @@ export function ProjectMedia({
   // Honest fallback when no screenshot was supplied (e.g., PROOF, SafeRide AI)
   return (
     <div
+      ref={frameRef}
       className={`project-media-frame relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden border border-[var(--line)] bg-[#080808] p-5 transition-colors duration-300 group-hover:border-[var(--line-strong)] ${className}`}
     >
       <div
@@ -92,14 +113,14 @@ export function ProjectMedia({
 
 export function FeaturedProject({ project, delay = 0 }: FeaturedProjectProps) {
   return (
-    <Reveal delay={delay} className="h-full">
+    <Reveal delay={delay} y={36} className="h-full">
       <article className="group flex h-full flex-col overflow-hidden border border-[var(--line)] bg-[var(--surface)] transition-colors duration-300 hover:border-[var(--line-strong)]">
         <Link
           to={`/projects/${project.slug}`}
           aria-label={`Explore ${project.title} case study`}
           className="block shrink-0"
         >
-          <ProjectMedia project={project} className="border-x-0 border-t-0" />
+          <ProjectMedia project={project} parallax className="border-x-0 border-t-0" />
         </Link>
 
         <div className="flex flex-1 flex-col p-5">

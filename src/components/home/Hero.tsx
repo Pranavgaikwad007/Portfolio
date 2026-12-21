@@ -1,23 +1,42 @@
 import { ArrowUpRight } from 'lucide-react';
-import { motion, useScroll, useTransform } from 'motion/react';
+import { motion, useScroll, useSpring, useTransform } from 'motion/react';
 import { useRef } from 'react';
+import { useMotionPreference } from '../../context/MotionContext';
 import { profile, socials } from '../../data';
 import { TextReveal } from '../animations/TextReveal';
 import { EditorialLink } from '../shared/EditorialLink';
 import { OptimizedImage } from '../shared/OptimizedImage';
 
+const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 export function Hero() {
+  const { enabled } = useMotionPreference();
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end start'],
   });
 
-  const portraitY = useTransform(scrollYProgress, [0, 1], [0, -56]);
-  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 1.05]);
-  const portraitOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.25]);
-  const copyY = useTransform(scrollYProgress, [0, 1], [0, -34]);
-  const copyOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0.14]);
+  // Spring-smooth scroll progress for cinematic feel & to avoid WAAPI opacity snap-back.
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 115,
+    damping: 26,
+    mass: 0.3,
+    restDelta: 0.001,
+  });
+
+  const portraitY = useTransform(smoothScroll, [0, 1], [0, 76]);
+  const portraitScale = useTransform(smoothScroll, [0, 1], [1, 1.07]);
+  const portraitOpacity = useTransform(smoothScroll, [0, 0.92, 1], [1, 0.3, 0.22]);
+
+  const glowY = useTransform(smoothScroll, [0, 1], [0, 96]);
+  const glowScale = useTransform(smoothScroll, [0, 1], [1, 1.14]);
+
+  const copyY = useTransform(smoothScroll, [0, 1], [0, -48]);
+  const copyOpacity = useTransform(smoothScroll, [0, 0.78, 1], [1, 0.16, 0.06]);
+
+  const asideY = useTransform(smoothScroll, [0, 1], [0, -28]);
+  const asideOpacity = useTransform(smoothScroll, [0, 0.65, 1], [1, 0.15, 0]);
 
   const [firstName, ...restName] = profile.name.split(' ');
   const lastName = restName.join(' ');
@@ -35,22 +54,38 @@ export function Hero() {
         className="hero-grid-overlay pointer-events-none absolute inset-0 -z-20"
       />
 
-      {/* Ambient dark radial warmth behind portrait */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20"
-        style={{
-          background:
-            'radial-gradient(ellipse 52% 46% at 50% 34%, rgba(255, 140, 89, 0.08), transparent 68%)',
-        }}
-      />
-
-      {/* Centered studio portrait blended seamlessly into #030303 with gentle scroll drift */}
+      {/* Ambient dark radial warmth behind portrait with gentle scroll drift */}
       <motion.div
-        style={{ y: portraitY, scale: portraitScale, opacity: portraitOpacity }}
+        aria-hidden="true"
+        initial={enabled ? { opacity: 0, scale: 0.94 } : false}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: enabled ? 1.35 : 0, ease: EDITORIAL_EASE }}
+        style={enabled ? { y: glowY, scale: glowScale } : undefined}
+        className="hero-parallax-layer pointer-events-none absolute inset-0 -z-20 will-change-transform"
+      >
+        <div
+          className="h-full w-full"
+          style={{
+            background:
+              'radial-gradient(ellipse 52% 46% at 50% 34%, rgba(255, 140, 89, 0.1), transparent 68%)',
+          }}
+        />
+      </motion.div>
+
+      {/* Outer scroll-linked parallax wrapper for portrait */}
+      <motion.div
+        style={
+          enabled ? { y: portraitY, scale: portraitScale, opacity: portraitOpacity } : undefined
+        }
         className="hero-parallax-layer pointer-events-none absolute inset-x-0 top-[11%] -z-10 flex justify-center will-change-transform sm:top-[6%] md:top-[5%]"
       >
-        <div className="relative aspect-[4/3] w-[min(100vw,490px)] sm:w-[min(86vw,700px)] lg:w-[min(68vw,840px)]">
+        {/* Inner initial entrance animation — separated from scroll transforms so both play cleanly */}
+        <motion.div
+          initial={enabled ? { opacity: 0, y: 36, scale: 1.07 } : false}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: enabled ? 1.15 : 0, ease: EDITORIAL_EASE }}
+          className="motion-reveal relative aspect-[4/3] w-[min(100vw,490px)] will-change-transform sm:w-[min(86vw,700px)] lg:w-[min(68vw,840px)]"
+        >
           <OptimizedImage
             avif={profile.portrait.avif}
             webp={profile.portrait.webp}
@@ -73,11 +108,20 @@ export function Hero() {
                 'radial-gradient(ellipse 56% 58% at 50% 42%, transparent 48%, #030303 94%), linear-gradient(180deg, rgba(3,3,3,0.12) 0%, transparent 18%, transparent 58%, #030303 99%)',
             }}
           />
-        </div>
+        </motion.div>
       </motion.div>
 
       {/* Top corner monospace micro-labels */}
-      <div className="font-mono-label relative z-10 hidden items-center justify-between gap-4 text-[9px] text-[var(--muted)] sm:flex sm:text-[10px]">
+      <motion.div
+        initial={enabled ? { opacity: 0, y: -10 } : false}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{
+          duration: enabled ? 0.75 : 0,
+          delay: enabled ? 0.14 : 0,
+          ease: EDITORIAL_EASE,
+        }}
+        className="motion-reveal font-mono-label relative z-10 hidden items-center justify-between gap-4 text-[9px] text-[var(--muted)] sm:flex sm:text-[10px]"
+      >
         <span className="inline-flex items-center gap-2">
           <span
             className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
@@ -86,12 +130,20 @@ export function Hero() {
           <span>Student. Engineer. Builder.</span>
         </span>
         <span>Pune, India · AI &amp; ML</span>
-      </div>
+      </motion.div>
 
       {/* Left-edge vertical discipline callout (desktop) */}
-      <aside
+      <motion.aside
         aria-hidden="true"
-        className="font-mono-label pointer-events-none absolute left-[var(--gutter)] top-[42%] z-10 hidden -translate-y-1/2 space-y-5 text-[9px] text-[var(--muted)] xl:block"
+        initial={enabled ? { opacity: 0, x: -16 } : false}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{
+          duration: enabled ? 0.85 : 0,
+          delay: enabled ? 0.48 : 0,
+          ease: EDITORIAL_EASE,
+        }}
+        style={enabled ? { y: asideY, opacity: asideOpacity } : undefined}
+        className="hero-parallax-layer motion-reveal font-mono-label pointer-events-none absolute left-[var(--gutter)] top-[42%] z-10 hidden -translate-y-1/2 space-y-5 text-[9px] text-[var(--muted)] will-change-transform xl:block"
       >
         <p className="text-[var(--accent)]">01 / Presence</p>
         <p className="text-sm leading-none text-[var(--accent)]">+</p>
@@ -100,33 +152,33 @@ export function Hero() {
           <li>Full-Stack Systems</li>
           <li>Hackathon Builder</li>
         </ul>
-      </aside>
+      </motion.aside>
 
       {/* Main centered editorial wordmark + tagline + CTAs */}
       <motion.div
-        style={{ y: copyY, opacity: copyOpacity }}
+        style={enabled ? { y: copyY, opacity: copyOpacity } : undefined}
         className="hero-parallax-layer relative z-10 mx-auto mt-auto flex w-full max-w-5xl flex-col items-center pb-8 pt-[38svh] text-center will-change-transform sm:pb-10 sm:pt-[34vh]"
       >
-        <TextReveal immediate delay={0.06}>
+        <TextReveal immediate delay={0.18} y={18}>
           <p className="font-mono-label mb-3 text-[9.5px] tracking-[0.2em] text-[var(--ink-soft)]/80 sm:text-[10px]">
             {profile.tagline}
           </p>
         </TextReveal>
 
-        <TextReveal immediate delay={0.14}>
+        <TextReveal immediate delay={0.28} y={30}>
           <h1 className="font-display text-[clamp(58px,10.5vw,148px)] leading-[0.96] tracking-[-0.055em] text-[var(--ink)]">
             <span>{firstName}</span> <em className="serif-metallic pr-1">{lastName}</em>
           </h1>
         </TextReveal>
 
-        <TextReveal immediate delay={0.22}>
+        <TextReveal immediate delay={0.42} y={20}>
           <p className="mt-5 max-w-lg text-[14px] leading-[1.7] text-[var(--muted-strong)] sm:text-[15.5px]">
             A second-year AI &amp; ML engineering student exploring the intersection of technology,
             creativity and real-world innovation.
           </p>
         </TextReveal>
 
-        <TextReveal immediate delay={0.3}>
+        <TextReveal immediate delay={0.54} y={18}>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-5 sm:gap-7">
             <EditorialLink label="Explore my work" href="#work" variant="pill" icon="down" />
             <EditorialLink
@@ -138,7 +190,7 @@ export function Hero() {
           </div>
         </TextReveal>
 
-        <TextReveal immediate delay={0.36}>
+        <TextReveal immediate delay={0.64} y={14}>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11.5px] text-[var(--muted)]">
             {socials
               .filter((s) => s.id !== 'email')
@@ -171,21 +223,30 @@ export function Hero() {
       </motion.div>
 
       {/* Bottom reference-inspired scroll cue & metadata */}
-      <div className="font-mono-label relative z-10 flex items-center justify-between gap-4 text-[9px] text-[var(--muted)] sm:pr-28 sm:text-[9.5px]">
+      <motion.div
+        initial={enabled ? { opacity: 0, y: 12 } : false}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{
+          duration: enabled ? 0.75 : 0,
+          delay: enabled ? 0.74 : 0,
+          ease: EDITORIAL_EASE,
+        }}
+        className="motion-reveal font-mono-label relative z-10 flex items-center justify-between gap-4 text-[9px] text-[var(--muted)] sm:pr-28 sm:text-[9.5px]"
+      >
         <a
           href="#about"
           className="inline-flex items-center gap-3 transition-colors hover:text-[var(--ink)]"
         >
           <span
             aria-hidden="true"
-            className="inline-block h-7 w-[1px]"
+            className="scroll-cue-line inline-block h-7 w-[1px]"
             style={{ background: 'linear-gradient(180deg, transparent, #ff8c59)' }}
           />
           <span>Scroll to discover ↓</span>
         </a>
         <span className="hidden md:inline">B.Tech CSE (AI/ML) · MITAOE Pune</span>
         <span className="hidden sm:inline">{profile.academicDuration}</span>
-      </div>
+      </motion.div>
     </section>
   );
 }

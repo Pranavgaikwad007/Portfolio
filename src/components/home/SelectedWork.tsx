@@ -1,4 +1,5 @@
 import { getPortfolioStats, projects } from '../../data';
+import { Reveal } from '../animations/Reveal';
 import { FeaturedProject } from '../projects/FeaturedProject';
 import { Container } from '../shared/Container';
 import { EditorialLink } from '../shared/EditorialLink';
@@ -28,18 +29,18 @@ export function SelectedWork() {
             }
             description="Four featured builds presented equally across blockchain verification, ML sports analytics, agentic AI workflows, and developer assessment tooling."
           />
-          <div className="shrink-0 lg:pb-2">
+          <Reveal delay={0.18} y={18} className="shrink-0 lg:pb-2">
             <EditorialLink
               label={`View All Projects (${stats.totalProjects})`}
               to="/projects"
               variant="pill"
             />
-          </div>
+          </Reveal>
         </div>
 
         <div className="mt-14 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 xl:grid-cols-4">
           {featured.map((project, idx) => (
-            <FeaturedProject key={project.slug} project={project} delay={idx * 0.06} />
+            <FeaturedProject key={project.slug} project={project} delay={idx * 0.09} />
           ))}
         </div>
       </Container>
