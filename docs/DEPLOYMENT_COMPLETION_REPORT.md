@@ -13,12 +13,13 @@
 | :--- | :--- |
 | **Vercel Team / Scope** | `pranavgaikwad007's projects` (`pranavgaikwad007`, Hobby) |
 | **Vercel Project Name** | `portfolio` (`https://vercel.com/pranavgaikwad007/portfolio`) |
-| **Primary Production URL** | **`https://portfolio-green-ten-19.vercel.app/`** |
-| **Deployment URL** | `https://portfolio-hu941cl62-pranavgaikwad007.vercel.app/` |
-| **Deployment Status** | **`Ready`** (built in ~22s) |
+| **Primary Production URL** | **`https://pranavgaikwad-portfolio.vercel.app/`** *(canonical Production domain)* |
+| **Previous URL (Redirect)** | `https://portfolio-green-ten-19.vercel.app/` → **`HTTP 308 Permanent Redirect`** to `https://pranavgaikwad-portfolio.vercel.app/` (path-preserving verified on `/` and `/projects/proof`) |
+| **Deployment URL** | `https://portfolio-5vxghstm3-pranavgaikwad007.vercel.app/` |
+| **Deployment Status** | **`Ready`** (latest deployment for `d1f85a7`) |
 | **GitHub Repository URL** | `https://github.com/Pranavgaikwad007/Portfolio` |
 | **Production Branch** | `main` |
-| **Deployed Commit SHA** | `3a3091ec0a5af200b6ac01c1eb57ba6f40c5098f` (`3a3091e`) |
+| **Deployed Commit SHA** | `d1f85a771d1a79c74c68a740636dc15b05df4825` (`d1f85a7`, includes animation/interaction upgrade `1804f47` + docs) |
 | **Pre-existing Projects Touched** | None (`portfolioo`, connected to a separate repo `Pranavgaikwad007/portfolioo`, and the other 9 projects were left untouched) |
 
 ---
@@ -52,8 +53,8 @@
 
 Verified on `https://github.com/Pranavgaikwad007/Portfolio` after saving and reloading:
 
-- **Website:** `https://portfolio-green-ten-19.vercel.app/` (clickable link displayed in About)
-- **Description:** `Personal portfolio of a B.Tech Computer Science and AI/ML student, showcasing projects, technical skills, certifications, achievements and experience.`
+- **Website:** `https://pranavgaikwad-portfolio.vercel.app/` (clickable link displayed in About)
+- **Description:** `Personal portfolio of a B.Tech Computer Science and AI/ML student, showcasing projects, technical skills, certifications, achievements and experience.` *(kept unchanged)*
 - **Unchanged:** Repository name, visibility, topics, README, and unrelated settings.
 
 ---
@@ -123,4 +124,18 @@ All returned **`HTTP 200`**: `/`, `/about`, `/projects`, `/projects/pramaansetu`
 ## 8. Remaining Notes / Known Items
 
 - **Missing project screenshots (honest fallbacks retained):** `PROOF` and `SafeRide AI` were not included in the supplied screenshot ZIP and continue showing clean typography-led fallback frames (`Preview screenshot pending`).
-- **Optional custom domain:** No custom domain was configured; the live site is served on Vercel's default SSL production URL `https://portfolio-green-ten-19.vercel.app/`.
+---
+
+## 9. Custom Domain Migration Verification (`https://pranavgaikwad-portfolio.vercel.app/`)
+
+- **Primary Domain Status:** `pranavgaikwad-portfolio.vercel.app` added to existing `portfolio` project (`Production` / `main`), valid/configured (blue checkmark), SSL active.
+- **Old Domain Redirect (`308 Permanent Redirect`):**
+  - `https://portfolio-green-ten-19.vercel.app/` → `HTTP 308` → `https://pranavgaikwad-portfolio.vercel.app/`
+  - `https://portfolio-green-ten-19.vercel.app/projects/proof` → `HTTP 308` → `https://pranavgaikwad-portfolio.vercel.app/projects/proof`
+- **Direct HTTPS `200` Verification:** `/`, `/about`, `/projects`, `/projects/pramaansetu`, `/projects/proof`, `/projects/swasthyanet`, `/achievements`, `/certifications`, `/experience`, `/skills`, `/contact`, `/assets/resume/pranav-gaikwad-resume.pdf`, `/assets/projects/proof-preview.webp`, `/pdf.worker.min.mjs`.
+- **Live Browser Verification on New Domain:**
+  - All 7 checked routes render expected headings with `0` broken images.
+  - `InteractiveWaveField` actively animating (`wave_diff: true`).
+  - All 4 featured project cards pixel-identical (`306 × 463 px` @ `1440px`) with `imgLoaded: true` on every card including **PROOF**.
+  - React-PDF viewer renders cleanly (`920 × 627 px` canvas).
+  - `0` console errors, `0` runtime exceptions.
