@@ -84,6 +84,14 @@ export interface Project {
   techStack: string[];
   notes?: string;
   featured: boolean;
+  screenshot?: {
+    webp: string;
+    avif: string;
+    alt: string;
+    width: number;
+    height: number;
+    objectPosition?: 'top' | 'center';
+  };
   screenshotPath?: string;
   logoPath?: string;
 }

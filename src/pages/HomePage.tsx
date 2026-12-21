@@ -1,3 +1,4 @@
+import { ScrollChapter } from '../components/animations/ScrollChapter';
 import { ExperiencePreview } from '../components/experience/ExperiencePreview';
 import { CertificationHighlights } from '../components/home/CertificationHighlights';
 import { ContactSection } from '../components/home/ContactSection';
@@ -17,13 +18,27 @@ export function HomePage() {
     <>
       <Hero />
       <ProofStrip />
-      <Perspective />
-      <SelectedWork />
-      <FeaturedAchievements />
-      <CertificationHighlights />
-      <OrganizationShowcase />
-      <ExperiencePreview />
-      <ContactSection />
+      <ScrollChapter>
+        <Perspective />
+      </ScrollChapter>
+      <ScrollChapter>
+        <SelectedWork />
+      </ScrollChapter>
+      <ScrollChapter>
+        <FeaturedAchievements />
+      </ScrollChapter>
+      <ScrollChapter>
+        <CertificationHighlights />
+      </ScrollChapter>
+      <ScrollChapter>
+        <OrganizationShowcase />
+      </ScrollChapter>
+      <ScrollChapter>
+        <ExperiencePreview />
+      </ScrollChapter>
+      <ScrollChapter>
+        <ContactSection />
+      </ScrollChapter>
     </>
   );
 }

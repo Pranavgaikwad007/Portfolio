@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Lock } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { Reveal } from '../components/animations/Reveal';
 import { EditorialLink } from '../components/shared/EditorialLink';
+import { OptimizedImage } from '../components/shared/OptimizedImage';
 import { PageHeader } from '../components/shared/PageHeader';
 import { profile, projects } from '../data';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
@@ -66,30 +67,59 @@ export function ProjectDetailPage() {
         </PageHeader>
       </div>
 
-      {/* Honest Editorial Visual Frame (no fake UI screenshot) */}
+      {/* Real Application Screenshot or Honest Overview Frame */}
       <Reveal>
-        <div className="relative overflow-hidden border border-[var(--line)] bg-[var(--surface)] p-8 sm:p-12">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-[0.06]"
-            style={{
-              backgroundImage:
-                'linear-gradient(to right, #f1eee8 1px, transparent 1px), linear-gradient(to bottom, #f1eee8 1px, transparent 1px)',
-              backgroundSize: '56px 56px',
-            }}
-          />
-          <div className="relative z-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-            <div>
-              <p className="font-mono-label text-[10px] text-[var(--accent)]">Project Overview</p>
-              <p className="mt-3 max-w-3xl text-[16px] leading-[1.8] text-[var(--ink-soft)]">
-                {project.summary}
-              </p>
+        {project.screenshot ? (
+          <figure className="overflow-hidden border border-[var(--line)] bg-[var(--surface)]">
+            <div className="relative overflow-hidden border-b border-[var(--line)] bg-[#060606]">
+              <OptimizedImage
+                avif={project.screenshot.avif}
+                webp={project.screenshot.webp}
+                alt={project.screenshot.alt}
+                width={project.screenshot.width}
+                height={project.screenshot.height}
+                loading="eager"
+                className={`aspect-[16/8] w-full object-cover ${
+                  project.screenshot.objectPosition === 'center' ? 'object-center' : 'object-top'
+                }`}
+              />
             </div>
-            <span className="font-mono-label shrink-0 text-[9px] text-[var(--muted)]">
-              Live screenshot capture pending
-            </span>
+            <figcaption className="flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-end sm:p-8">
+              <div>
+                <p className="font-mono-label text-[10px] text-[var(--accent)]">Project Overview</p>
+                <p className="mt-2.5 max-w-3xl text-[15.5px] leading-[1.8] text-[var(--ink-soft)]">
+                  {project.summary}
+                </p>
+              </div>
+              <span className="font-mono-label shrink-0 text-[9px] text-[var(--muted)]">
+                Actual interface screenshot
+              </span>
+            </figcaption>
+          </figure>
+        ) : (
+          <div className="relative overflow-hidden border border-[var(--line)] bg-[var(--surface)] p-8 sm:p-12">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-[0.06]"
+              style={{
+                backgroundImage:
+                  'linear-gradient(to right, #f1eee8 1px, transparent 1px), linear-gradient(to bottom, #f1eee8 1px, transparent 1px)',
+                backgroundSize: '56px 56px',
+              }}
+            />
+            <div className="relative z-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+              <div>
+                <p className="font-mono-label text-[10px] text-[var(--accent)]">Project Overview</p>
+                <p className="mt-3 max-w-3xl text-[16px] leading-[1.8] text-[var(--ink-soft)]">
+                  {project.summary}
+                </p>
+              </div>
+              <span className="font-mono-label shrink-0 text-[9px] text-[var(--muted)]">
+                Preview screenshot pending
+              </span>
+            </div>
           </div>
-        </div>
+        )}
       </Reveal>
 
       {/* Problem & Solution */}

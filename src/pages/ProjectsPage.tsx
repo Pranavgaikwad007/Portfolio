@@ -2,6 +2,7 @@ import { ArrowUpRight, Lock } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Reveal } from '../components/animations/Reveal';
+import { ProjectMedia } from '../components/projects/FeaturedProject';
 import { EmptyState, FilterPill, SearchBar } from '../components/shared/FilterControls';
 import { PageHeader } from '../components/shared/PageHeader';
 import { profile, projects } from '../data';
@@ -11,66 +12,8 @@ import {
   getProjectTechnologies,
 } from '../data/selectors';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import type { Project } from '../types/portfolio';
 
 const PROMINENT_SLUGS = new Set(['pramaansetu', 'superrr-selector', 'continuum', 'proof']);
-
-function ProjectCardArtwork({ project, wide }: { project: Project; wide: boolean }) {
-  return (
-    <div
-      className={`relative flex w-full flex-col justify-between overflow-hidden border-b border-[var(--line)] bg-[#080808] p-6 transition-colors sm:p-7 ${
-        wide ? 'aspect-[16/8] min-h-[260px]' : 'aspect-[16/10] min-h-[210px]'
-      }`}
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.07]"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, #f1eee8 1px, transparent 1px), linear-gradient(to bottom, #f1eee8 1px, transparent 1px)',
-          backgroundSize: wide ? '56px 56px' : '44px 44px',
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-20 blur-3xl transition-opacity duration-500 group-hover:opacity-35"
-        style={{ background: '#ff8c59' }}
-      />
-
-      <div className="relative z-10 flex items-center justify-between gap-3 border-b border-[var(--line-subtle)] pb-3">
-        <span className="font-mono-label flex items-center gap-2 text-[9px] text-[var(--muted)]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
-          <span>{project.liveUrl ? new URL(project.liveUrl).host : project.collaborationType}</span>
-        </span>
-        <span className="font-mono-label inline-flex items-center gap-1 text-[8.5px] text-[var(--muted)]">
-          {project.visibility === 'private' && <Lock className="h-2.5 w-2.5" aria-hidden="true" />}
-          <span>{project.visibility === 'private' ? 'Private Repo' : project.status}</span>
-        </span>
-      </div>
-
-      <div className="relative z-10 my-auto py-4">
-        <p className="font-mono-label text-[9px] text-[var(--accent)]">{project.category}</p>
-        <p
-          className={`font-display mt-1.5 leading-[1.0] tracking-[-0.035em] text-[var(--ink)] transition-transform duration-500 ease-[var(--ease-editorial)] group-hover:translate-x-1 ${
-            wide ? 'text-[clamp(36px,4.8vw,68px)]' : 'text-[clamp(30px,3.2vw,46px)]'
-          }`}
-        >
-          {project.title}
-        </p>
-        <p className="mt-1.5 max-w-lg text-[12px] text-[var(--muted)]">{project.tagline}</p>
-      </div>
-
-      <div className="relative z-10 flex items-center justify-between gap-3">
-        <span className="font-mono-label text-[8.5px] text-[var(--muted)]">
-          Typography composition · Preview capture pending
-        </span>
-        <span className="work-arrow !h-10 !w-10 shrink-0" aria-hidden="true">
-          <ArrowUpRight className="h-3.5 w-3.5" />
-        </span>
-      </div>
-    </div>
-  );
-}
 
 export function ProjectsPage() {
   useDocumentTitle(
@@ -208,95 +151,91 @@ export function ProjectsPage() {
         />
       ) : (
         <div className="space-y-16">
-          {/* Prominent Showcase (PramaanSetu, SupeRR Selector, Continuum, PROOF) */}
+          {/* Featured Builds — equal-sized cards with real screenshots */}
           {prominent.length > 0 && (
-            <section aria-label="Featured builds" className="grid gap-8 md:grid-cols-2">
-              {prominent.map((project, idx) => {
-                const isLead = !isFiltered && idx === 0;
-                return (
-                  <Reveal
-                    key={project.slug}
-                    delay={idx * 0.05}
-                    className={isLead ? 'md:col-span-2' : ''}
-                  >
-                    <article className="group flex h-full flex-col overflow-hidden border border-[var(--line)] bg-[var(--surface)] transition-colors hover:border-[var(--line-strong)]">
-                      <Link
-                        to={`/projects/${project.slug}`}
-                        aria-label={`View ${project.title} details`}
-                        className="block"
-                      >
-                        <ProjectCardArtwork project={project} wide={isLead} />
-                      </Link>
-                      <div className="flex flex-1 flex-col justify-between gap-4 p-6">
-                        <div className="space-y-2">
-                          <div className="flex items-center gap-3">
-                            <span className="font-mono-label text-[10px] text-[var(--accent)]">
-                              {project.number}
-                            </span>
-                            <span className="text-xs text-[var(--muted)]">
-                              {project.collaborationType}
-                            </span>
-                          </div>
-                          <h2 className="font-display text-3xl text-[var(--ink)]">
-                            <Link
-                              to={`/projects/${project.slug}`}
-                              className="transition-colors hover:text-[var(--accent)]"
-                            >
-                              {project.title}
-                            </Link>
-                          </h2>
-                          <p className="text-[14px] leading-[1.7] text-[var(--muted)]">
-                            {project.summary}
-                          </p>
+            <section
+              aria-label="Featured builds"
+              className="grid items-stretch gap-8 md:grid-cols-2"
+            >
+              {prominent.map((project, idx) => (
+                <Reveal key={project.slug} delay={idx * 0.05} className="h-full">
+                  <article className="group flex h-full flex-col overflow-hidden border border-[var(--line)] bg-[var(--surface)] transition-colors hover:border-[var(--line-strong)]">
+                    <Link
+                      to={`/projects/${project.slug}`}
+                      aria-label={`View ${project.title} details`}
+                      className="block shrink-0"
+                    >
+                      <ProjectMedia project={project} className="border-x-0 border-t-0" />
+                    </Link>
+                    <div className="flex flex-1 flex-col justify-between gap-4 p-6">
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-3">
+                          <span className="font-mono-label text-[10px] text-[var(--accent)]">
+                            {project.number}
+                          </span>
+                          <span className="text-xs text-[var(--muted)]">
+                            {project.collaborationType}
+                          </span>
                         </div>
+                        <h2 className="font-display text-3xl text-[var(--ink)]">
+                          <Link
+                            to={`/projects/${project.slug}`}
+                            className="transition-colors hover:text-[var(--accent)]"
+                          >
+                            {project.title}
+                          </Link>
+                        </h2>
+                        <p className="text-[14px] leading-[1.7] text-[var(--muted)]">
+                          {project.summary}
+                        </p>
+                      </div>
 
-                        <div className="space-y-4">
-                          <div className="flex flex-wrap gap-1.5">
-                            {project.techStack.slice(0, 6).map((tech) => (
-                              <span
-                                key={tech}
-                                className="rounded-[3px] border border-[var(--line-subtle)] px-2 py-0.5 text-[10.5px] text-[var(--muted)]"
-                              >
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
-                          <div className="flex flex-wrap items-center gap-5 border-t border-[var(--line-subtle)] pt-4 text-xs">
-                            <Link
-                              to={`/projects/${project.slug}`}
-                              className="font-medium text-[var(--accent)] underline underline-offset-4"
+                      <div className="space-y-4">
+                        <div className="flex flex-wrap gap-1.5">
+                          {project.techStack.slice(0, 6).map((tech) => (
+                            <span
+                              key={tech}
+                              className="rounded-[3px] border border-[var(--line-subtle)] px-2 py-0.5 text-[10.5px] text-[var(--muted)]"
                             >
-                              View Project
-                            </Link>
-                            {project.repoUrl && (
-                              <a
-                                href={project.repoUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex items-center gap-1 text-[var(--ink-soft)] hover:text-[var(--ink)]"
-                              >
-                                <span>Source Code</span>
-                                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                              </a>
-                            )}
-                            {project.liveUrl && (
-                              <a
-                                href={project.liveUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex items-center gap-1 text-[var(--ink-soft)] hover:text-[var(--accent)]"
-                              >
-                                <span>Live Demo</span>
-                                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                              </a>
-                            )}
-                          </div>
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                        <div className="flex flex-wrap items-center gap-5 border-t border-[var(--line-subtle)] pt-4 text-xs">
+                          <Link
+                            to={`/projects/${project.slug}`}
+                            className="font-medium text-[var(--accent)] underline underline-offset-4"
+                          >
+                            View Project
+                          </Link>
+                          {project.repoUrl && (
+                            <a
+                              href={project.repoUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 text-[var(--ink-soft)] hover:text-[var(--ink)]"
+                            >
+                              <span>Source Code</span>
+                              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                            </a>
+                          )}
+                          {project.liveUrl && (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 text-[var(--ink-soft)] hover:text-[var(--accent)]"
+                            >
+                              <span>Live Demo</span>
+                              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                            </a>
+                          )}
                         </div>
                       </div>
-                    </article>
-                  </Reveal>
-                );
-              })}
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
             </section>
           )}
 
@@ -311,72 +250,81 @@ export function ProjectsPage() {
                   {secondary.length} {secondary.length === 1 ? 'project' : 'projects'}
                 </span>
               </div>
-              <div className="grid gap-6 md:grid-cols-3">
+              <div className="grid items-stretch gap-6 md:grid-cols-3">
                 {secondary.map((project, idx) => (
-                  <Reveal key={project.slug} delay={idx * 0.05}>
-                    <article className="group flex h-full flex-col justify-between border border-[var(--line)] bg-[var(--surface)] p-6 transition-colors hover:border-[var(--line-strong)]">
-                      <div className="space-y-3">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono-label text-[10px] text-[var(--accent)]">
-                            {project.number} · {project.status}
-                          </span>
-                          {project.visibility === 'private' && (
-                            <span className="font-mono-label inline-flex items-center gap-1 text-[8.5px] text-[var(--muted)]">
-                              <Lock className="h-2.5 w-2.5" aria-hidden="true" /> Private
+                  <Reveal key={project.slug} delay={idx * 0.05} className="h-full">
+                    <article className="group flex h-full flex-col overflow-hidden border border-[var(--line)] bg-[var(--surface)] transition-colors hover:border-[var(--line-strong)]">
+                      <Link
+                        to={`/projects/${project.slug}`}
+                        aria-label={`View ${project.title} details`}
+                        className="block shrink-0"
+                      >
+                        <ProjectMedia project={project} className="border-x-0 border-t-0" />
+                      </Link>
+                      <div className="flex flex-1 flex-col justify-between p-6">
+                        <div className="space-y-2.5">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-mono-label text-[10px] text-[var(--accent)]">
+                              {project.number} · {project.status}
                             </span>
-                          )}
+                            {project.visibility === 'private' && (
+                              <span className="font-mono-label inline-flex items-center gap-1 text-[8.5px] text-[var(--muted)]">
+                                <Lock className="h-2.5 w-2.5" aria-hidden="true" /> Private
+                              </span>
+                            )}
+                          </div>
+                          <h2 className="font-display text-3xl text-[var(--ink)]">
+                            <Link
+                              to={`/projects/${project.slug}`}
+                              className="hover:text-[var(--accent)]"
+                            >
+                              {project.title}
+                            </Link>
+                          </h2>
+                          <p className="text-[12px] text-[var(--ink-soft)]">{project.tagline}</p>
+                          <p className="text-[13.5px] leading-[1.65] text-[var(--muted)]">
+                            {project.summary}
+                          </p>
                         </div>
-                        <h2 className="font-display text-3xl text-[var(--ink)]">
-                          <Link
-                            to={`/projects/${project.slug}`}
-                            className="hover:text-[var(--accent)]"
-                          >
-                            {project.title}
-                          </Link>
-                        </h2>
-                        <p className="text-[12px] text-[var(--ink-soft)]">{project.tagline}</p>
-                        <p className="text-[13.5px] leading-[1.65] text-[var(--muted)]">
-                          {project.summary}
-                        </p>
-                      </div>
-                      <div className="mt-5 space-y-4">
-                        <div className="flex flex-wrap gap-1.5">
-                          {project.techStack.slice(0, 4).map((tech) => (
-                            <span
-                              key={tech}
-                              className="rounded-[3px] border border-[var(--line-subtle)] px-2 py-0.5 text-[10px] text-[var(--muted)]"
+                        <div className="mt-5 space-y-4">
+                          <div className="flex flex-wrap gap-1.5">
+                            {project.techStack.slice(0, 4).map((tech) => (
+                              <span
+                                key={tech}
+                                className="rounded-[3px] border border-[var(--line-subtle)] px-2 py-0.5 text-[10px] text-[var(--muted)]"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
+                          <div className="flex flex-wrap items-center gap-4 border-t border-[var(--line-subtle)] pt-3.5 text-xs">
+                            <Link
+                              to={`/projects/${project.slug}`}
+                              className="text-[var(--accent)] underline underline-offset-4"
                             >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                        <div className="flex flex-wrap items-center gap-4 border-t border-[var(--line-subtle)] pt-3.5 text-xs">
-                          <Link
-                            to={`/projects/${project.slug}`}
-                            className="text-[var(--accent)] underline underline-offset-4"
-                          >
-                            View Project
-                          </Link>
-                          {project.repoUrl && (
-                            <a
-                              href={project.repoUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="text-[var(--ink-soft)] hover:text-[var(--ink)]"
-                            >
-                              Source Code ↗
-                            </a>
-                          )}
-                          {project.liveUrl && (
-                            <a
-                              href={project.liveUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="text-[var(--ink-soft)] hover:text-[var(--accent)]"
-                            >
-                              Live Demo ↗
-                            </a>
-                          )}
+                              View Project
+                            </Link>
+                            {project.repoUrl && (
+                              <a
+                                href={project.repoUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="text-[var(--ink-soft)] hover:text-[var(--ink)]"
+                              >
+                                Source Code ↗
+                              </a>
+                            )}
+                            {project.liveUrl && (
+                              <a
+                                href={project.liveUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="text-[var(--ink-soft)] hover:text-[var(--accent)]"
+                              >
+                                Live Demo ↗
+                              </a>
+                            )}
+                          </div>
                         </div>
                       </div>
                     </article>

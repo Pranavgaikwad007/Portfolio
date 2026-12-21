@@ -26,7 +26,7 @@ export function SelectedWork() {
                 <em className="serif-metallic block sm:inline">This is the work.</em>
               </>
             }
-            description="Four highlighted builds spanning blockchain verification, ML sports analytics, agentic AI workflows, and developer assessment tooling."
+            description="Four featured builds presented equally across blockchain verification, ML sports analytics, agentic AI workflows, and developer assessment tooling."
           />
           <div className="shrink-0 lg:pb-2">
             <EditorialLink
@@ -37,14 +37,9 @@ export function SelectedWork() {
           </div>
         </div>
 
-        <div className="mt-14 grid gap-x-10 gap-y-16 md:grid-cols-2">
+        <div className="mt-14 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 xl:grid-cols-4">
           {featured.map((project, idx) => (
-            <FeaturedProject
-              key={project.slug}
-              project={project}
-              wide={idx === 0}
-              delay={idx * 0.06}
-            />
+            <FeaturedProject key={project.slug} project={project} delay={idx * 0.06} />
           ))}
         </div>
       </Container>

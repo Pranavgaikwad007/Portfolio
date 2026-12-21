@@ -1,15 +1,30 @@
 import { ArrowUpRight } from 'lucide-react';
+import { motion, useScroll, useTransform } from 'motion/react';
+import { useRef } from 'react';
 import { profile, socials } from '../../data';
 import { TextReveal } from '../animations/TextReveal';
 import { EditorialLink } from '../shared/EditorialLink';
 import { OptimizedImage } from '../shared/OptimizedImage';
 
 export function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, -56]);
+  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 1.05]);
+  const portraitOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.25]);
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, -34]);
+  const copyOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0.14]);
+
   const [firstName, ...restName] = profile.name.split(' ');
   const lastName = restName.join(' ');
 
   return (
     <section
+      ref={sectionRef}
       id="top"
       aria-label="Introduction"
       className="relative isolate flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[var(--bg)] px-[var(--gutter)] pb-7 pt-28 sm:pb-8 sm:pt-32"
@@ -30,8 +45,11 @@ export function Hero() {
         }}
       />
 
-      {/* Centered studio portrait blended seamlessly into #030303 */}
-      <div className="pointer-events-none absolute inset-x-0 top-[11%] -z-10 flex justify-center sm:top-[6%] md:top-[5%]">
+      {/* Centered studio portrait blended seamlessly into #030303 with gentle scroll drift */}
+      <motion.div
+        style={{ y: portraitY, scale: portraitScale, opacity: portraitOpacity }}
+        className="hero-parallax-layer pointer-events-none absolute inset-x-0 top-[11%] -z-10 flex justify-center will-change-transform sm:top-[6%] md:top-[5%]"
+      >
         <div className="relative aspect-[4/3] w-[min(100vw,490px)] sm:w-[min(86vw,700px)] lg:w-[min(68vw,840px)]">
           <OptimizedImage
             avif={profile.portrait.avif}
@@ -46,9 +64,7 @@ export function Hero() {
             fetchPriority="high"
             className="h-full w-full object-contain object-top"
           />
-          {/* Subtle halftone editorial sheen */}
           <div aria-hidden="true" className="portrait-halftone absolute inset-0" />
-          {/* Soft edge fade into pure #030303 canvas (never clips facial features) */}
           <div
             aria-hidden="true"
             className="absolute inset-0"
@@ -58,7 +74,7 @@ export function Hero() {
             }}
           />
         </div>
-      </div>
+      </motion.div>
 
       {/* Top corner monospace micro-labels */}
       <div className="font-mono-label relative z-10 hidden items-center justify-between gap-4 text-[9px] text-[var(--muted)] sm:flex sm:text-[10px]">
@@ -87,7 +103,10 @@ export function Hero() {
       </aside>
 
       {/* Main centered editorial wordmark + tagline + CTAs */}
-      <div className="relative z-10 mx-auto mt-auto flex w-full max-w-5xl flex-col items-center pb-8 pt-[38svh] text-center sm:pb-10 sm:pt-[34vh]">
+      <motion.div
+        style={{ y: copyY, opacity: copyOpacity }}
+        className="hero-parallax-layer relative z-10 mx-auto mt-auto flex w-full max-w-5xl flex-col items-center pb-8 pt-[38svh] text-center will-change-transform sm:pb-10 sm:pt-[34vh]"
+      >
         <TextReveal immediate delay={0.06}>
           <p className="font-mono-label mb-3 text-[9.5px] tracking-[0.2em] text-[var(--ink-soft)]/80 sm:text-[10px]">
             {profile.tagline}
@@ -149,7 +168,7 @@ export function Hero() {
             </a>
           </div>
         </TextReveal>
-      </div>
+      </motion.div>
 
       {/* Bottom reference-inspired scroll cue & metadata */}
       <div className="font-mono-label relative z-10 flex items-center justify-between gap-4 text-[9px] text-[var(--muted)] sm:pr-28 sm:text-[9.5px]">

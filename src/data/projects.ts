@@ -51,6 +51,14 @@ export const projects: Project[] = [
     notes:
       'Public frontend live on Vercel; phased full-stack + blockchain architecture actively progressing.',
     featured: true,
+    screenshot: {
+      webp: '/assets/projects/pramaansetu-preview.webp',
+      avif: '/assets/projects/pramaansetu-preview.avif',
+      alt: 'PramaanSetu live web interface — Healthcare built on trust landing page',
+      width: 1280,
+      height: 612,
+      objectPosition: 'top',
+    },
   },
   {
     slug: 'superrr-selector',
@@ -95,6 +103,14 @@ export const projects: Project[] = [
       'Streamlit',
     ],
     featured: true,
+    screenshot: {
+      webp: '/assets/projects/superr-selector-preview.webp',
+      avif: '/assets/projects/superr-selector-preview.avif',
+      alt: 'SupeRR Selector Season 2 dashboard — Rajasthan Royals cricket pressure intelligence',
+      width: 1280,
+      height: 610,
+      objectPosition: 'center',
+    },
   },
   {
     slug: 'continuum',
@@ -143,6 +159,14 @@ export const projects: Project[] = [
     notes:
       'Collaborative project (RehanKwatla/Continuum). Individual sub-task contributions are intentionally not itemized without verified attribution.',
     featured: true,
+    screenshot: {
+      webp: '/assets/projects/continuum-preview.webp',
+      avif: '/assets/projects/continuum-preview.avif',
+      alt: 'Continuum live web interface — People leave. Knowledge stays.',
+      width: 1280,
+      height: 610,
+      objectPosition: 'top',
+    },
   },
   {
     slug: 'proof',
@@ -255,6 +279,14 @@ export const projects: Project[] = [
     notes:
       'Source repository is private (`Pranavgaikwad007/swasthya_net`). Only publicly visible deployment information is listed.',
     featured: true,
+    screenshot: {
+      webp: '/assets/projects/swasthyanet-preview.webp',
+      avif: '/assets/projects/swasthyanet-preview.avif',
+      alt: 'SwasthyaNet live web interface — Talk to Health Assistant rural screening network',
+      width: 1280,
+      height: 608,
+      objectPosition: 'top',
+    },
   },
   {
     slug: 'foodbridge',
@@ -284,5 +316,13 @@ export const projects: Project[] = [
     notes:
       'Collaborative project (private repository). Description derived strictly from public resume summary.',
     featured: false,
+    screenshot: {
+      webp: '/assets/projects/foodbridge-preview.webp',
+      avif: '/assets/projects/foodbridge-preview.avif',
+      alt: 'FoodBridge web interface — Food should reach people before it becomes waste.',
+      width: 1280,
+      height: 608,
+      objectPosition: 'top',
+    },
   },
 ];
