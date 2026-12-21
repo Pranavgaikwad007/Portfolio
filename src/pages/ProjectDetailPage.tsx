@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Lock } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
-import { Reveal } from '../components/animations/Reveal';
+import { MaskReveal, Reveal } from '../components/animations/Reveal';
 import { EditorialLink } from '../components/shared/EditorialLink';
 import { OptimizedImage } from '../components/shared/OptimizedImage';
 import { PageHeader } from '../components/shared/PageHeader';
@@ -68,7 +68,7 @@ export function ProjectDetailPage() {
       </div>
 
       {/* Real Application Screenshot or Honest Overview Frame */}
-      <Reveal y={26}>
+      <MaskReveal immediate delay={0.12}>
         {project.screenshot ? (
           <figure className="group overflow-hidden border border-[var(--line)] bg-[var(--surface)] transition-colors hover:border-[var(--line-strong)]">
             <div className="relative overflow-hidden border-b border-[var(--line)] bg-[#060606]">
@@ -120,7 +120,7 @@ export function ProjectDetailPage() {
             </div>
           </div>
         )}
-      </Reveal>
+      </MaskReveal>
 
       {/* Problem & Solution */}
       <section className="grid gap-6 md:grid-cols-2">

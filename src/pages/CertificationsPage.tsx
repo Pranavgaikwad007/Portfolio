@@ -1,7 +1,9 @@
 import { Eye } from 'lucide-react';
+import { motion } from 'motion/react';
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { Reveal } from '../components/animations/Reveal';
 import type { CertificateModalItem } from '../components/pdf/CertificatePDFViewer';
+import { updateSpotlight } from '../components/projects/FeaturedProject';
 import {
   AffiliationList,
   EmptyState,
@@ -10,6 +12,7 @@ import {
 } from '../components/shared/FilterControls';
 import { OptimizedImage } from '../components/shared/OptimizedImage';
 import { PageHeader } from '../components/shared/PageHeader';
+import { useMotionPreference } from '../context/MotionContext';
 import { certifications, getOrganizationById, getPortfolioStats, profile } from '../data';
 import { certificateAffiliations, certificationDescriptions } from '../data/affiliations';
 import { getCertificationIssuers, getCertificationSkills } from '../data/selectors';
@@ -27,6 +30,7 @@ export function CertificationsPage() {
     'All 13 verified course and assessment certifications earned by Pranav Gaikwad from Cisco, Anthropic, IBM SkillsBuild, NASSCOM, and CII.',
   );
 
+  const { enabled } = useMotionPreference();
   const stats = getPortfolioStats();
   const issuers = useMemo(() => getCertificationIssuers(), []);
   const skillsList = useMemo(() => getCertificationSkills(), []);
@@ -171,7 +175,14 @@ export function CertificationsPage() {
           onReset={reset}
         />
       ) : (
-        <section aria-label="Certifications gallery" className="grid gap-6 md:grid-cols-2">
+        <motion.section
+          key={`${issuerFilter}-${skillFilter}-${yearFilter}-${query}`}
+          initial={enabled ? { opacity: 0, y: 12 } : false}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: enabled ? 0.3 : 0, ease: [0.22, 1, 0.36, 1] }}
+          aria-label="Certifications gallery"
+          className="motion-reveal grid gap-6 md:grid-cols-2"
+        >
           {filtered.map((cert, idx) => {
             const issuer = getOrganizationById(cert.issuerId);
             const affiliations = certificateAffiliations[cert.id] ?? [];
@@ -179,7 +190,10 @@ export function CertificationsPage() {
 
             return (
               <Reveal key={cert.id} delay={Math.min(idx * 0.03, 0.24)}>
-                <article className="group flex h-full flex-col overflow-hidden border border-[var(--line)] bg-[var(--surface)] transition-colors hover:border-[var(--line-strong)]">
+                <article
+                  onPointerMove={updateSpotlight}
+                  className="spotlight-card group flex h-full flex-col overflow-hidden border border-[var(--line)] bg-[var(--surface)] hover:border-[var(--accent)]/40"
+                >
                   <button
                     type="button"
                     onClick={() =>
@@ -286,7 +300,7 @@ export function CertificationsPage() {
                                   : 'Sanitized public PDF',
                             })
                           }
-                          className="inline-flex items-center gap-2 rounded-full border border-[var(--line-strong)] px-4 py-2 text-xs text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                          className="inline-flex items-center gap-2 rounded-full border border-[var(--line-strong)] px-4 py-2 text-xs text-[var(--ink)] transition-all duration-200 hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-[0.96]"
                         >
                           <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>View Certificate{cert.pages > 1 ? ` (${cert.pages}p)` : ''}</span>
@@ -308,7 +322,7 @@ export function CertificationsPage() {
               </Reveal>
             );
           })}
-        </section>
+        </motion.section>
       )}
 
       <Suspense fallback={null}>

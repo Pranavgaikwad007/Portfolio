@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react';
 import {
+  Check,
   ChevronLeft,
   ChevronRight,
   Download,
@@ -15,6 +16,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Document, Page, pdfjs } from 'react-pdf';
 import 'react-pdf/dist/Page/AnnotationLayer.css';
 import 'react-pdf/dist/Page/TextLayer.css';
+import { useMotionPreference } from '../../context/MotionContext';
 
 // Served locally from public/ using the exact pdfjs-dist version bundled with react-pdf.
 pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
@@ -33,6 +35,7 @@ interface CertificatePDFViewerProps {
 }
 
 export function CertificatePDFViewer({ item, onClose }: CertificatePDFViewerProps) {
+  const { enabled } = useMotionPreference();
   const [numPages, setNumPages] = useState<number>(1);
   const [pageNumber, setPageNumber] = useState<number>(1);
   const [scale, setScale] = useState<number>(1);
@@ -40,6 +43,7 @@ export function CertificatePDFViewer({ item, onClose }: CertificatePDFViewerProp
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [containerWidth, setContainerWidth] = useState<number>(820);
   const [loadError, setLoadError] = useState<boolean>(false);
+  const [downloaded, setDownloaded] = useState<boolean>(false);
 
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -55,6 +59,7 @@ export function CertificatePDFViewer({ item, onClose }: CertificatePDFViewerProp
     setScale(1);
     setFitWidth(true);
     setLoadError(false);
+    setDownloaded(false);
 
     prevFocusRef.current = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
@@ -121,10 +126,10 @@ export function CertificatePDFViewer({ item, onClose }: CertificatePDFViewerProp
           role="dialog"
           aria-modal="true"
           aria-label={`Certificate viewer: ${item.title}`}
-          initial={{ opacity: 0 }}
+          initial={enabled ? { opacity: 0 } : false}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
+          exit={enabled ? { opacity: 0 } : undefined}
+          transition={{ duration: enabled ? 0.26 : 0, ease: [0.22, 1, 0.36, 1] }}
           className="fixed inset-0 z-[70] flex items-center justify-center bg-black/88 p-3 backdrop-blur-md sm:p-6"
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose();
@@ -132,10 +137,10 @@ export function CertificatePDFViewer({ item, onClose }: CertificatePDFViewerProp
         >
           <motion.div
             ref={dialogRef}
-            initial={{ opacity: 0, y: 16, scale: 0.98 }}
+            initial={enabled ? { opacity: 0, y: 28, scale: 0.93 } : false}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.98 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            exit={enabled ? { opacity: 0, y: 18, scale: 0.95 } : undefined}
+            transition={{ duration: enabled ? 0.34 : 0, ease: [0.22, 1, 0.36, 1] }}
             className="flex h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[var(--line-strong)] bg-[#0b0b0b] shadow-2xl"
           >
             {/* Header */}
@@ -154,11 +159,28 @@ export function CertificatePDFViewer({ item, onClose }: CertificatePDFViewerProp
                 <a
                   href={item.pdfUrl}
                   download
+                  onClick={() => {
+                    setDownloaded(true);
+                    window.setTimeout(() => setDownloaded(false), 2200);
+                  }}
                   aria-label="Download sanitized PDF"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--line-strong)] px-3 text-[11.5px] text-[var(--ink-soft)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-[11.5px] transition-all duration-200 active:scale-[0.95] ${
+                    downloaded
+                      ? 'border-[var(--accent)] bg-[var(--accent)]/15 text-[var(--accent)]'
+                      : 'border-[var(--line-strong)] text-[var(--ink-soft)] hover:border-[var(--accent)] hover:text-[var(--accent)]'
+                  }`}
                 >
-                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span className="hidden sm:inline">Download</span>
+                  {downloaded ? (
+                    <>
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span className="hidden sm:inline">Saved</span>
+                    </>
+                  ) : (
+                    <>
+                      <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span className="hidden sm:inline">Download</span>
+                    </>
+                  )}
                 </a>
                 <a
                   href={item.pdfUrl}

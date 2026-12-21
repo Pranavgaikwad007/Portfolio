@@ -1,7 +1,9 @@
 import { Eye } from 'lucide-react';
+import { motion } from 'motion/react';
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { Reveal } from '../components/animations/Reveal';
 import type { CertificateModalItem } from '../components/pdf/CertificatePDFViewer';
+import { updateSpotlight } from '../components/projects/FeaturedProject';
 import {
   AffiliationList,
   EmptyState,
@@ -10,6 +12,7 @@ import {
 } from '../components/shared/FilterControls';
 import { OptimizedImage } from '../components/shared/OptimizedImage';
 import { PageHeader } from '../components/shared/PageHeader';
+import { useMotionPreference } from '../context/MotionContext';
 import { achievements, getOrganizationById, getPortfolioStats, profile } from '../data';
 import { certificateAffiliations, getAchievementDisplayCategory } from '../data/affiliations';
 import { getAchievementCategoriesWithCounts } from '../data/selectors';
@@ -30,6 +33,7 @@ export function AchievementsPage() {
     'All 15 verified hackathons, datathons, competitions, and internship credentials earned by Pranav Gaikwad.',
   );
 
+  const { enabled } = useMotionPreference();
   const stats = getPortfolioStats();
   const counts = useMemo(() => getAchievementCategoriesWithCounts(), []);
 
@@ -224,7 +228,14 @@ export function AchievementsPage() {
           onReset={reset}
         />
       ) : (
-        <section aria-label="Achievement gallery" className="grid gap-6 md:grid-cols-2">
+        <motion.section
+          key={`${categoryFilter}-${yearFilter}-${orgFilter}-${sortBy}-${query}`}
+          initial={enabled ? { opacity: 0, y: 12 } : false}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: enabled ? 0.3 : 0, ease: [0.22, 1, 0.36, 1] }}
+          aria-label="Achievement gallery"
+          className="motion-reveal grid gap-6 md:grid-cols-2"
+        >
           {filtered.map((item, idx) => {
             const displayCat = getAchievementDisplayCategory(item.id, item.category);
             const affiliations = certificateAffiliations[item.id] ?? [];
@@ -232,7 +243,8 @@ export function AchievementsPage() {
             return (
               <Reveal key={item.id} delay={Math.min(idx * 0.03, 0.24)}>
                 <article
-                  className={`group flex h-full flex-col overflow-hidden border bg-[var(--surface)] transition-colors hover:border-[var(--line-strong)] ${
+                  onPointerMove={updateSpotlight}
+                  className={`spotlight-card group flex h-full flex-col overflow-hidden border bg-[var(--surface)] hover:border-[var(--accent)]/40 ${
                     item.highlight ? 'border-[var(--line-strong)]' : 'border-[var(--line)]'
                   }`}
                 >
@@ -313,7 +325,7 @@ export function AchievementsPage() {
                                 : 'Sanitized public PDF',
                             })
                           }
-                          className="inline-flex items-center gap-2 rounded-full border border-[var(--line-strong)] px-4 py-2 text-xs text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                          className="inline-flex items-center gap-2 rounded-full border border-[var(--line-strong)] px-4 py-2 text-xs text-[var(--ink)] transition-all duration-200 hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-[0.96]"
                         >
                           <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>View Certificate</span>
@@ -335,7 +347,7 @@ export function AchievementsPage() {
               </Reveal>
             );
           })}
-        </section>
+        </motion.section>
       )}
 
       <Suspense fallback={null}>
