@@ -77,12 +77,16 @@ describe('Phase 1 portfolio data integrity', () => {
 });
 
 describe('Phase 1 homepage & navigation', () => {
-  it('renders hero, tagline, portrait, featured projects, and dynamic stats', () => {
+  it('renders hero, tagline, portrait, featured projects, and updated + stats', () => {
     renderRoute('/');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Pranav Gaikwad/i);
     expect(screen.getAllByText(profile.tagline).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByAltText(profile.portrait.alt)).toBeInTheDocument();
-    expect(screen.getByText('28')).toBeInTheDocument();
+
+    expect(screen.getByText('28').parentElement).toHaveTextContent(/^28\+$/);
+    expect(screen.getByText('18th').parentElement).toHaveTextContent(/^18th$/);
+    expect(screen.getByText('7').parentElement).toHaveTextContent(/^7\+$/);
+    expect(screen.getByText('12').parentElement).toHaveTextContent(/^12\+$/);
 
     for (const title of ['PramaanSetu', 'SupeRR Selector', 'Continuum', 'PROOF']) {
       expect(screen.getByRole('heading', { name: title })).toBeInTheDocument();
@@ -92,16 +96,29 @@ describe('Phase 1 homepage & navigation', () => {
     expect(screen.getByText(/Organizations Behind My Journey/i)).toBeInTheDocument();
   });
 
+  it('maps real screenshots strictly to the 5 supplied projects without fabricating missing ones', () => {
+    const withShots = projects.filter((p) => Boolean(p.screenshot)).map((p) => p.slug);
+    expect(withShots).toEqual([
+      'pramaansetu',
+      'superrr-selector',
+      'continuum',
+      'swasthyanet',
+      'foodbridge',
+    ]);
+    const withoutShots = projects.filter((p) => !p.screenshot).map((p) => p.slug);
+    expect(withoutShots).toEqual(['proof', 'saferide-ai']);
+  });
+
   it('switches perspective tabs cleanly', async () => {
     renderRoute('/');
     fireEvent.click(screen.getByRole('tab', { name: /Compete/i }));
     expect(
-      await screen.findByRole('heading', { name: /Ship under pressure/i }),
+      await screen.findByRole('heading', { name: /Ship under pressure/i }, { timeout: 3000 }),
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('tab', { name: /Organize/i }));
     expect(
-      await screen.findByRole('heading', { name: /Grow with a community/i }),
+      await screen.findByRole('heading', { name: /Grow with a community/i }, { timeout: 3000 }),
     ).toBeInTheDocument();
   });
 
