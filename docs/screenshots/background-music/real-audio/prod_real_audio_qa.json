@@ -1,0 +1,40 @@
+{
+  "initial": {
+    "status": "off",
+    "paused": true,
+    "preload": "none",
+    "srcAttr": null
+  },
+  "playing": {
+    "status": "playing",
+    "tooltip": "Playing: Cornfield Chase \u2014 click to pause",
+    "eqBars": 3,
+    "paused": false,
+    "src": "https://pranavgaikwad-portfolio.vercel.app/assets/audio/cornfield-chase.mp3",
+    "duration": 60.244188,
+    "currentTime": 0.941431,
+    "volume": 0.12,
+    "readyState": 3,
+    "loop": true,
+    "error": null
+  },
+  "nav": {
+    "path": "/projects",
+    "status": "playing",
+    "paused": false,
+    "time": 1.84016
+  },
+  "paused": {
+    "status": "paused",
+    "paused": true,
+    "time": 2.060036,
+    "volume": 0
+  },
+  "resumed": {
+    "status": "playing",
+    "paused": false,
+    "time": 3.169672,
+    "volume": 0.12
+  },
+  "qa_errors": []
+}
