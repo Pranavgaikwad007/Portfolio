@@ -145,6 +145,97 @@ html[data-motion='off'] .motion-line {
   animation: scroll-cue-pulse 2.4s var(--ease-editorial) infinite;
 }
 
+/* 3D Floating Image Constellation stage & organic float cycles */
+.constellation-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    340px circle at var(--cx, 50%) var(--cy, 48%),
+    rgba(255, 140, 89, 0.13),
+    rgba(255, 140, 89, 0.03) 45%,
+    transparent 70%
+  );
+  transition: opacity 0.35s var(--ease-editorial);
+}
+
+@keyframes float-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-3.5deg);
+  }
+  50% {
+    transform: translate3d(4px, -8px, 0) rotate(-2deg);
+  }
+}
+
+@keyframes float-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(4deg);
+  }
+  50% {
+    transform: translate3d(-5px, 7px, 0) rotate(2.6deg);
+  }
+}
+
+@keyframes float-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(2.5deg);
+  }
+  50% {
+    transform: translate3d(6px, -6px, 0) rotate(3.8deg);
+  }
+}
+
+@keyframes float-d {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-2.8deg);
+  }
+  50% {
+    transform: translate3d(-4px, -7px, 0) rotate(-1.4deg);
+  }
+}
+
+.constellation-float-a {
+  animation: float-a 7.4s ease-in-out infinite;
+}
+.constellation-float-b {
+  animation: float-b 8.6s ease-in-out infinite;
+}
+.constellation-float-c {
+  animation: float-c 9.2s ease-in-out infinite;
+}
+.constellation-float-d {
+  animation: float-d 6.8s ease-in-out infinite;
+}
+
+html[data-motion='off'] .constellation-float-a,
+html[data-motion='off'] .constellation-float-b,
+html[data-motion='off'] .constellation-float-c,
+html[data-motion='off'] .constellation-float-d {
+  animation: none !important;
+}
+
+html[data-motion='off'] .constellation-card-wrap {
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='on']) .constellation-float-a,
+  html:not([data-motion='on']) .constellation-float-b,
+  html:not([data-motion='on']) .constellation-float-c,
+  html:not([data-motion='on']) .constellation-float-d {
+    animation: none !important;
+  }
+  html:not([data-motion='on']) .constellation-card-wrap {
+    transform: none !important;
+  }
+}
+
 /* Reusable Utility Classes */
 .font-display {
   font-family: var(--font-display);

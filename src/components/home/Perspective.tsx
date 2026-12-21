@@ -1,12 +1,13 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMotionPreference } from '../../context/MotionContext';
 import { Reveal } from '../animations/Reveal';
 import { Container } from '../shared/Container';
 import { EditorialLink } from '../shared/EditorialLink';
 import { SectionHeading } from '../shared/SectionHeading';
+import { ImageConstellation } from './ImageConstellation';
 
 interface PerspectiveTab {
   id: 'build' | 'compete' | 'organize';
@@ -48,171 +49,6 @@ const TABS: PerspectiveTab[] = [
   },
 ];
 
-const COLS = 24;
-const ROWS = 9;
-const W = 440;
-const H = 196;
-
-/**
- * Living, pointer-responsive wave field rendered on a lightweight HTML5 Canvas.
- * Runs ONLY while visible in the viewport and Motion is ON; renders a crisp
- * static wave immediately when Motion is OFF or prefers-reduced-motion is active.
- */
-function InteractiveWaveField({ phase, label }: { phase: number; label: string }) {
-  const { enabled } = useMotionPreference();
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const pointerRef = useRef<{ x: number; y: number; active: boolean }>({
-    x: 0.5,
-    y: 0.5,
-    active: false,
-  });
-  const targetPhaseRef = useRef(phase);
-  const smoothPhaseRef = useRef(phase);
-  const inViewRef = useRef(true);
-
-  useEffect(() => {
-    targetPhaseRef.current = phase;
-  }, [phase]);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = W * dpr;
-    canvas.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    const draw = (timeSec: number) => {
-      smoothPhaseRef.current += (targetPhaseRef.current - smoothPhaseRef.current) * 0.08;
-      const p = smoothPhaseRef.current;
-      ctx.clearRect(0, 0, W, H);
-
-      // Subtle ambient glow following pointer or slow horizontal drift
-      const gx = pointerRef.current.active
-        ? pointerRef.current.x * W
-        : W * (0.5 + Math.sin(timeSec * 0.35 + p) * 0.22);
-      const gy = pointerRef.current.active ? pointerRef.current.y * H : H * 0.52;
-      const grad = ctx.createRadialGradient(gx, gy, 8, gx, gy, 165);
-      grad.addColorStop(0, 'rgba(255, 140, 89, 0.14)');
-      grad.addColorStop(0.55, 'rgba(255, 140, 89, 0.04)');
-      grad.addColorStop(1, 'rgba(3, 3, 3, 0)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, W, H);
-
-      const mx = pointerRef.current.x * W;
-      const my = pointerRef.current.y * H;
-
-      for (let r = 0; r < ROWS; r++) {
-        const rn = r / (ROWS - 1);
-        for (let c = 0; c < COLS; c++) {
-          const cn = c / (COLS - 1);
-          const baseX = 24 + cn * (W - 48);
-          const wave1 = Math.sin(cn * Math.PI * 2.2 - timeSec * 1.15 + p * 1.45) * (10 + p * 1.8);
-          const wave2 = Math.cos(rn * Math.PI * 1.8 + timeSec * 0.75 + cn * 2.2) * 5.5;
-          let x = baseX;
-          let y = 30 + rn * (H - 60) + wave1 + wave2;
-
-          // Subtle pointer ripple on desktop
-          let boost = 0;
-          if (pointerRef.current.active) {
-            const dx = x - mx;
-            const dy = y - my;
-            const dist = Math.hypot(dx, dy);
-            if (dist < 110) {
-              const force = (1 - dist / 110) ** 2;
-              y -= force * 14;
-              x += (dx / (dist + 1)) * force * 4;
-              boost = force;
-            }
-          }
-
-          const crest = (Math.sin(cn * Math.PI * 2.2 - timeSec * 1.15 + p * 1.45) + 1) * 0.5;
-          const depth = 0.16 + rn * 0.36 + crest * 0.24 + boost * 0.35;
-          const opacity = Math.min(0.95, depth);
-          const radius = 1.0 + crest * 0.65 + rn * 0.4 + boost * 1.25;
-          const isAccent = boost > 0.28 || (crest > 0.86 && rn > 0.55);
-
-          ctx.beginPath();
-          ctx.arc(x, y, radius, 0, Math.PI * 2);
-          ctx.fillStyle = isAccent
-            ? `rgba(255, 140, 89, ${Math.min(0.95, opacity + 0.1)})`
-            : `rgba(241, 238, 232, ${opacity})`;
-          ctx.fill();
-        }
-      }
-    };
-
-    if (!enabled) {
-      draw(0.8);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        inViewRef.current = entries.some((e) => e.isIntersecting);
-      },
-      { threshold: 0.05 },
-    );
-    observer.observe(canvas);
-
-    let rafId = 0;
-    const start = performance.now();
-    const tick = (now: number) => {
-      if (inViewRef.current) {
-        draw((now - start) / 1000);
-      }
-      rafId = window.requestAnimationFrame(tick);
-    };
-    draw(0.8);
-    rafId = window.requestAnimationFrame(tick);
-
-    return () => {
-      window.cancelAnimationFrame(rafId);
-      observer.disconnect();
-    };
-  }, [enabled]);
-
-  return (
-    <div
-      className="spotlight-card relative overflow-hidden border border-[var(--line)] bg-[var(--surface)] px-4 pb-5 pt-4 sm:px-6"
-      onPointerMove={(e) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        const rx = (e.clientX - rect.left) / rect.width;
-        const ry = (e.clientY - rect.top) / rect.height;
-        pointerRef.current = { x: rx, y: ry, active: true };
-        e.currentTarget.style.setProperty('--mx', `${rx * 100}%`);
-        e.currentTarget.style.setProperty('--my', `${ry * 100}%`);
-      }}
-      onPointerLeave={() => {
-        pointerRef.current.active = false;
-      }}
-    >
-      <div className="mb-2 flex items-center justify-between text-[9px] text-[var(--muted)]">
-        <span className="font-mono-label tracking-[0.2em]">Interactive Field</span>
-        <span className="font-mono-label text-[var(--accent)]">
-          0{phase + 1} / {label}
-        </span>
-      </div>
-      <canvas
-        ref={canvasRef}
-        width={W}
-        height={H}
-        aria-hidden="true"
-        className="block h-auto w-full"
-      />
-      <div className="mt-3 flex items-center justify-between border-t border-[var(--line-subtle)] pt-3">
-        <p className="font-mono-label text-[9px] tracking-[0.26em] text-[var(--muted)]">{label}</p>
-        <p className="font-mono-label hidden text-[8px] text-[var(--muted)]/80 sm:block">
-          Move cursor to interact
-        </p>
-      </div>
-    </div>
-  );
-}
-
 export function Perspective() {
   const { enabled } = useMotionPreference();
   const [activeId, setActiveId] = useState<PerspectiveTab['id']>('build');
@@ -234,11 +70,11 @@ export function Perspective() {
           }
         />
 
-        <div className="mt-10 grid min-w-0 gap-10 lg:mt-12 lg:grid-cols-[1.04fr_0.96fr] lg:items-start lg:gap-14">
-          {/* Left column: living Structure wave visual + animated perspective tabs */}
+        <div className="mt-10 grid min-w-0 gap-10 lg:mt-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-start lg:gap-14">
+          {/* Left column: interactive 3D floating image constellation + animated perspective tabs */}
           <Reveal className="min-w-0">
             <div className="space-y-5">
-              <InteractiveWaveField phase={activeIndex} label={active.meta} />
+              <ImageConstellation phase={activeIndex} label={active.meta} />
 
               <div
                 role="tablist"
