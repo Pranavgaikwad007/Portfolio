@@ -68,7 +68,7 @@ export function Footer() {
           </a>
         </nav>
 
-        <div className="font-mono-label mt-10 flex flex-col gap-3 border-t border-[var(--line)] pt-6 text-[9px] text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between sm:pr-28 sm:text-[10px]">
+        <div className="font-mono-label mt-10 flex flex-col gap-3 border-t border-[var(--line)] pt-6 text-[9px] text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between sm:pr-56 sm:text-[10px]">
           <span>
             © {year} {profile.name}
           </span>

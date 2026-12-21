@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AppLayout } from './components/layout/AppLayout';
+import { BackgroundMusicProvider } from './context/BackgroundMusicContext';
 import { MotionProvider } from './context/MotionContext';
 import { HomePage } from './pages/HomePage';
 
@@ -71,9 +72,11 @@ export function AppRoutes() {
 export default function App() {
   return (
     <MotionProvider>
-      <BrowserRouter>
-        <AppRoutes />
-      </BrowserRouter>
+      <BackgroundMusicProvider>
+        <BrowserRouter>
+          <AppRoutes />
+        </BrowserRouter>
+      </BackgroundMusicProvider>
     </MotionProvider>
   );
 }

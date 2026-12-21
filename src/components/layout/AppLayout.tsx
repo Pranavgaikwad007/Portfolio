@@ -4,6 +4,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { useMotionPreference } from '../../context/MotionContext';
 import { Navbar } from '../navigation/Navbar';
 import { MotionToggle } from '../shared/MotionToggle';
+import { MusicToggle } from '../shared/MusicToggle';
 import { ScrollProgress } from '../shared/ScrollProgress';
 import { Footer } from './Footer';
 
@@ -45,7 +46,10 @@ export function AppLayout() {
         </motion.div>
       </main>
       <Footer />
-      <MotionToggle />
+      <div className="fixed bottom-[max(0.875rem,env(safe-area-inset-bottom))] right-3.5 z-40 flex items-center gap-1.5 sm:bottom-5 sm:right-5 sm:gap-2">
+        <MusicToggle />
+        <MotionToggle />
+      </div>
     </div>
   );
 }

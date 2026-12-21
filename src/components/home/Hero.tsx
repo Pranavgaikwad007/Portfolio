@@ -367,7 +367,7 @@ export function Hero() {
             delay: enabled ? 0.88 : 0,
             ease: EDITORIAL_EASE,
           }}
-          className="motion-reveal font-mono-label relative z-10 flex items-center justify-between gap-4 text-[9px] text-[var(--muted)] sm:pr-28 sm:text-[9.5px]"
+          className="motion-reveal font-mono-label relative z-10 flex items-center justify-between gap-4 text-[9px] text-[var(--muted)] sm:pr-56 sm:text-[9.5px]"
         >
           <a
             href="#about"
