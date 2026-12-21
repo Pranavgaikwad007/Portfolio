@@ -1,0 +1,66 @@
+{
+  "base": "https://pranavgaikwad-portfolio.vercel.app",
+  "initial": {
+    "present": true,
+    "status": "off",
+    "ariaPressed": "false",
+    "ariaLabel": "Play background music",
+    "domAudioCount": 0,
+    "unhandled": []
+  },
+  "click_unavailable": {
+    "status": "unavailable",
+    "ariaLabel": "Background music unavailable. Add a licensed audio file at /assets/audio/cornfield-chase.mp3 to enable playback.",
+    "tooltip": "Music unavailable \u2014 add licensed MP3 at /assets/audio/cornfield-chase.mp3",
+    "unhandled": []
+  },
+  "nav_persistence": {
+    "path": "/projects",
+    "musicPresent": true,
+    "statusAfterNav": "unavailable",
+    "domAudioCount": 0
+  },
+  "widths": {
+    "1440": {
+      "overflowX": 0,
+      "pillsOverlap": false,
+      "footerOverlap": false
+    },
+    "1280": {
+      "overflowX": 0,
+      "pillsOverlap": false,
+      "footerOverlap": false
+    },
+    "1024": {
+      "overflowX": 0,
+      "pillsOverlap": false,
+      "footerOverlap": false
+    },
+    "768": {
+      "overflowX": 0,
+      "pillsOverlap": false,
+      "footerOverlap": false
+    },
+    "430": {
+      "overflowX": 0,
+      "pillsOverlap": false,
+      "footerOverlap": false
+    },
+    "390": {
+      "overflowX": 0,
+      "pillsOverlap": false,
+      "footerOverlap": false
+    },
+    "375": {
+      "overflowX": 0,
+      "pillsOverlap": false,
+      "footerOverlap": false
+    },
+    "360": {
+      "overflowX": 0,
+      "pillsOverlap": false,
+      "footerOverlap": false
+    }
+  },
+  "console_errors": []
+}
