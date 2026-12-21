@@ -2,7 +2,7 @@ import { ArrowUpRight, Lock } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Reveal } from '../components/animations/Reveal';
-import { ProjectMedia } from '../components/projects/FeaturedProject';
+import { ProjectMedia, updateSpotlight } from '../components/projects/FeaturedProject';
 import { EmptyState, FilterPill, SearchBar } from '../components/shared/FilterControls';
 import { PageHeader } from '../components/shared/PageHeader';
 import { profile, projects } from '../data';
@@ -158,16 +158,19 @@ export function ProjectsPage() {
               className="grid items-stretch gap-8 md:grid-cols-2"
             >
               {prominent.map((project, idx) => (
-                <Reveal key={project.slug} delay={idx * 0.05} className="h-full">
-                  <article className="group flex h-full flex-col overflow-hidden border border-[var(--line)] bg-[var(--surface)] transition-colors hover:border-[var(--line-strong)]">
+                <Reveal key={project.slug} delay={idx * 0.05} className="h-full min-w-0">
+                  <article
+                    onPointerMove={updateSpotlight}
+                    className="spotlight-card group flex h-full flex-col overflow-hidden border border-[var(--line)] bg-[var(--surface)] hover:border-[var(--accent)]/45"
+                  >
                     <Link
                       to={`/projects/${project.slug}`}
                       aria-label={`View ${project.title} details`}
-                      className="block shrink-0"
+                      className="relative z-10 block shrink-0"
                     >
-                      <ProjectMedia project={project} className="border-x-0 border-t-0" />
+                      <ProjectMedia project={project} parallax className="border-x-0 border-t-0" />
                     </Link>
-                    <div className="flex flex-1 flex-col justify-between gap-4 p-6">
+                    <div className="relative z-10 flex flex-1 flex-col justify-between gap-4 p-6">
                       <div className="space-y-2">
                         <div className="flex items-center gap-3">
                           <span className="font-mono-label text-[10px] text-[var(--accent)]">
@@ -252,16 +255,23 @@ export function ProjectsPage() {
               </div>
               <div className="grid items-stretch gap-6 md:grid-cols-3">
                 {secondary.map((project, idx) => (
-                  <Reveal key={project.slug} delay={idx * 0.05} className="h-full">
-                    <article className="group flex h-full flex-col overflow-hidden border border-[var(--line)] bg-[var(--surface)] transition-colors hover:border-[var(--line-strong)]">
+                  <Reveal key={project.slug} delay={idx * 0.05} className="h-full min-w-0">
+                    <article
+                      onPointerMove={updateSpotlight}
+                      className="spotlight-card group flex h-full flex-col overflow-hidden border border-[var(--line)] bg-[var(--surface)] hover:border-[var(--accent)]/45"
+                    >
                       <Link
                         to={`/projects/${project.slug}`}
                         aria-label={`View ${project.title} details`}
-                        className="block shrink-0"
+                        className="relative z-10 block shrink-0"
                       >
-                        <ProjectMedia project={project} className="border-x-0 border-t-0" />
+                        <ProjectMedia
+                          project={project}
+                          parallax
+                          className="border-x-0 border-t-0"
+                        />
                       </Link>
-                      <div className="flex flex-1 flex-col justify-between p-6">
+                      <div className="relative z-10 flex flex-1 flex-col justify-between p-6">
                         <div className="space-y-2.5">
                           <div className="flex items-center justify-between gap-2">
                             <span className="font-mono-label text-[10px] text-[var(--accent)]">

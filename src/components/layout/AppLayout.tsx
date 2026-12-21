@@ -1,5 +1,7 @@
+import { motion } from 'motion/react';
 import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import { useMotionPreference } from '../../context/MotionContext';
 import { Navbar } from '../navigation/Navbar';
 import { MotionToggle } from '../shared/MotionToggle';
 import { ScrollProgress } from '../shared/ScrollProgress';
@@ -7,6 +9,7 @@ import { Footer } from './Footer';
 
 export function AppLayout() {
   const { pathname } = useLocation();
+  const { enabled } = useMotionPreference();
   const isHome = pathname === '/';
 
   useEffect(() => {
@@ -31,7 +34,15 @@ export function AppLayout() {
             : 'mx-auto min-h-[70vh] max-w-[var(--container-max)] px-[var(--gutter)] pb-20 pt-32'
         }
       >
-        <Outlet />
+        <motion.div
+          key={pathname}
+          initial={enabled && !isHome ? { opacity: 0, y: 14 } : false}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: enabled ? 0.48 : 0, ease: [0.22, 1, 0.36, 1] }}
+          className="motion-reveal"
+        >
+          <Outlet />
+        </motion.div>
       </main>
       <Footer />
       <MotionToggle />

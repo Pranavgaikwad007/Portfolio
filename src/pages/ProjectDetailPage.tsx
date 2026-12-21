@@ -68,9 +68,9 @@ export function ProjectDetailPage() {
       </div>
 
       {/* Real Application Screenshot or Honest Overview Frame */}
-      <Reveal>
+      <Reveal y={26}>
         {project.screenshot ? (
-          <figure className="overflow-hidden border border-[var(--line)] bg-[var(--surface)]">
+          <figure className="group overflow-hidden border border-[var(--line)] bg-[var(--surface)] transition-colors hover:border-[var(--line-strong)]">
             <div className="relative overflow-hidden border-b border-[var(--line)] bg-[#060606]">
               <OptimizedImage
                 avif={project.screenshot.avif}
@@ -79,7 +79,7 @@ export function ProjectDetailPage() {
                 width={project.screenshot.width}
                 height={project.screenshot.height}
                 loading="eager"
-                className={`aspect-[16/8] w-full object-cover ${
+                className={`aspect-[16/8] w-full object-cover transition-transform duration-700 ease-[var(--ease-editorial)] group-hover:scale-[1.02] ${
                   project.screenshot.objectPosition === 'center' ? 'object-center' : 'object-top'
                 }`}
               />

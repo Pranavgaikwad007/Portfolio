@@ -2,6 +2,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { getOrganizationById } from '../../data';
 import type { AssetFormatSet } from '../../types/portfolio';
 import { Reveal } from '../animations/Reveal';
+import { updateSpotlight } from '../projects/FeaturedProject';
 import { OptimizedImage } from '../shared/OptimizedImage';
 
 interface FeaturedAchievementProps {
@@ -28,8 +29,11 @@ export function FeaturedAchievement({
   delay = 0,
 }: FeaturedAchievementProps) {
   return (
-    <Reveal delay={delay}>
-      <article className="group flex h-full flex-col overflow-hidden border border-[var(--line)] bg-[var(--surface)] transition-colors duration-300 hover:border-[var(--line-strong)]">
+    <Reveal delay={delay} className="h-full min-w-0">
+      <article
+        onPointerMove={updateSpotlight}
+        className="spotlight-card group flex h-full flex-col overflow-hidden border border-[var(--line)] bg-[var(--surface)] hover:border-[var(--accent)]/40"
+      >
         <a
           href={certificate.pdf}
           target="_blank"

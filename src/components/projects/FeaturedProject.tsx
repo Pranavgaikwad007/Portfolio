@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { motion, useScroll, useSpring, useTransform } from 'motion/react';
-import { useRef } from 'react';
+import { useRef, type PointerEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useMotionPreference } from '../../context/MotionContext';
 import type { Project } from '../../types/portfolio';
@@ -11,6 +11,13 @@ import { OptimizedImage } from '../shared/OptimizedImage';
 interface FeaturedProjectProps {
   project: Project;
   delay?: number;
+}
+
+// eslint-disable-next-line react-refresh/only-export-components
+export function updateSpotlight(event: PointerEvent<HTMLElement>) {
+  const rect = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+  event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`);
 }
 
 export function ProjectMedia({
@@ -48,7 +55,7 @@ export function ProjectMedia({
             width={project.screenshot.width}
             height={project.screenshot.height}
             loading="lazy"
-            className={`h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-editorial)] group-hover:scale-[1.035] ${
+            className={`h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-editorial)] group-hover:scale-[1.045] ${
               project.screenshot.objectPosition === 'center' ? 'object-center' : 'object-top'
             }`}
           />
@@ -56,7 +63,7 @@ export function ProjectMedia({
         {/* Subtle bottom scrim to keep editorial card framing cohesive on #030303 */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#030303]/70 via-[#030303]/20 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#030303]/72 via-[#030303]/22 to-transparent transition-opacity duration-300 group-hover:opacity-80"
         />
         <span className="font-mono-label absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#030303]/75 px-2.5 py-1 text-[8.5px] text-[var(--ink-soft)] backdrop-blur-sm">
           <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
@@ -72,7 +79,7 @@ export function ProjectMedia({
     );
   }
 
-  // Honest fallback when no screenshot was supplied (e.g., PROOF, SafeRide AI)
+  // Honest fallback when no screenshot was supplied (currently SafeRide AI only)
   return (
     <div
       ref={frameRef}
@@ -94,7 +101,7 @@ export function ProjectMedia({
         </span>
       </div>
       <div className="relative z-10 my-auto">
-        <p className="font-display text-[clamp(30px,2.8vw,44px)] leading-[1.0] tracking-[-0.035em] text-[var(--ink)] transition-transform duration-500 ease-[var(--ease-editorial)] group-hover:translate-x-1">
+        <p className="font-display text-[clamp(30px,2.8vw,44px)] leading-[1.0] tracking-[-0.03em] text-[var(--ink)] transition-transform duration-500 ease-[var(--ease-editorial)] group-hover:translate-x-1">
           {project.title}
         </p>
         <p className="mt-1.5 line-clamp-2 text-[11.5px] text-[var(--muted)]">{project.tagline}</p>
@@ -113,17 +120,20 @@ export function ProjectMedia({
 
 export function FeaturedProject({ project, delay = 0 }: FeaturedProjectProps) {
   return (
-    <Reveal delay={delay} y={36} className="h-full">
-      <article className="group flex h-full flex-col overflow-hidden border border-[var(--line)] bg-[var(--surface)] transition-colors duration-300 hover:border-[var(--line-strong)]">
+    <Reveal delay={delay} y={36} className="h-full min-w-0">
+      <article
+        onPointerMove={updateSpotlight}
+        className="spotlight-card group flex h-full flex-col overflow-hidden border border-[var(--line)] bg-[var(--surface)] hover:border-[var(--accent)]/45"
+      >
         <Link
           to={`/projects/${project.slug}`}
           aria-label={`Explore ${project.title} case study`}
-          className="block shrink-0"
+          className="relative z-10 block shrink-0"
         >
           <ProjectMedia project={project} parallax className="border-x-0 border-t-0" />
         </Link>
 
-        <div className="flex flex-1 flex-col p-5">
+        <div className="relative z-10 flex flex-1 flex-col p-5">
           <div className="flex items-center justify-between gap-2">
             <span className="font-mono-label text-[9.5px] text-[var(--accent)]">
               {project.number}
@@ -133,7 +143,7 @@ export function FeaturedProject({ project, delay = 0 }: FeaturedProjectProps) {
             </span>
           </div>
 
-          <h3 className="font-display mt-2.5 text-[clamp(24px,2vw,30px)] leading-[1.12] tracking-[-0.025em] text-[var(--ink)]">
+          <h3 className="font-display mt-2.5 text-[clamp(24px,2vw,30px)] leading-[1.12] tracking-[-0.025em] text-[var(--ink)] transition-transform duration-300 ease-[var(--ease-editorial)] group-hover:translate-x-0.5">
             <Link
               to={`/projects/${project.slug}`}
               className="transition-colors hover:text-[var(--accent)]"
@@ -151,7 +161,7 @@ export function FeaturedProject({ project, delay = 0 }: FeaturedProjectProps) {
               {project.techStack.slice(0, 3).map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-[3px] border border-[var(--line-subtle)] px-2 py-0.5 text-[10px] text-[var(--muted)]"
+                  className="rounded-[3px] border border-[var(--line-subtle)] px-2 py-0.5 text-[10px] text-[var(--muted)] transition-colors group-hover:border-[var(--line)]"
                 >
                   {tech}
                 </span>

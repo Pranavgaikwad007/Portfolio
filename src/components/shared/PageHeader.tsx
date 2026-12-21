@@ -34,8 +34,8 @@ export function PageHeader({
         )}
       </div>
 
-      <TextReveal immediate>
-        <h1 className="font-display max-w-5xl text-[clamp(44px,6.8vw,96px)] leading-[1.0] tracking-[-0.045em] text-[var(--ink)]">
+      <TextReveal immediate y={28}>
+        <h1 className="font-display max-w-5xl pr-1 text-[clamp(38px,6.2vw,90px)] leading-[1.04] tracking-[-0.032em] text-[var(--ink)]">
           {title}
         </h1>
       </TextReveal>

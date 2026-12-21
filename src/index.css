@@ -158,11 +158,67 @@ html[data-motion='off'] .motion-line {
 
 .serif-metallic {
   font-style: italic;
-  padding-right: 0.14em;
+  padding-right: 0.16em;
   background: linear-gradient(110deg, #f1f1f1 0%, #c0c0c0 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+/* Subtle pointer-following radial spotlight for interactive project/feature cards */
+.spotlight-card {
+  position: relative;
+  transition:
+    transform var(--dur-med) var(--ease-editorial),
+    border-color var(--dur-fast) var(--ease-editorial),
+    box-shadow var(--dur-med) var(--ease-editorial);
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-med) var(--ease-editorial);
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 140, 89, 0.085),
+    transparent 65%
+  );
+}
+
+.spotlight-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 48px -28px rgba(0, 0, 0, 0.9);
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card:active {
+  transform: translateY(-1px) scale(0.992);
+}
+
+html[data-motion='off'] .spotlight-card:hover,
+html[data-motion='off'] .spotlight-card:active {
+  transform: none;
+}
+
+html[data-motion='off'] .spotlight-card::before {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='on']) .spotlight-card:hover,
+  html:not([data-motion='on']) .spotlight-card:active {
+    transform: none;
+  }
+  html:not([data-motion='on']) .spotlight-card::before {
+    display: none;
+  }
 }
 
 /* Floating Reference Glass Navbar */
@@ -231,6 +287,18 @@ html[data-motion='off'] .motion-line {
   transform: translateY(-2px);
 }
 
+.pill-link:active {
+  transform: translateY(0) scale(0.975);
+}
+
+.pill-link svg {
+  transition: transform var(--dur-fast) var(--ease-editorial);
+}
+
+.pill-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
 /* Reference Underlined Editorial Link */
 .editorial-link {
   display: inline-flex;
@@ -244,13 +312,18 @@ html[data-motion='off'] .motion-line {
   transition:
     color var(--dur-fast) var(--ease-editorial),
     border-color var(--dur-fast) var(--ease-editorial),
-    gap var(--dur-fast) var(--ease-editorial);
+    gap var(--dur-fast) var(--ease-editorial),
+    transform var(--dur-fast) var(--ease-editorial);
 }
 
 .editorial-link:hover {
   color: var(--accent);
   border-color: var(--accent);
   gap: 26px;
+}
+
+.editorial-link:active {
+  transform: scale(0.985);
 }
 
 /* Reference Circular Project Arrow */

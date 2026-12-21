@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { NavLink } from 'react-router-dom';
+import { useMotionPreference } from '../../context/MotionContext';
 import { profile, socials } from '../../data';
 
 export interface NavDestination {
@@ -18,6 +19,7 @@ interface MobileMenuProps {
 }
 
 export function MobileMenu({ open, onClose, items, returnFocusRef }: MobileMenuProps) {
+  const { enabled } = useMotionPreference();
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -49,10 +51,10 @@ export function MobileMenu({ open, onClose, items, returnFocusRef }: MobileMenuP
           role="dialog"
           aria-modal="true"
           aria-label="Site navigation menu"
-          initial={{ opacity: 0 }}
+          initial={enabled ? { opacity: 0 } : false}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          exit={enabled ? { opacity: 0 } : undefined}
+          transition={{ duration: enabled ? 0.24 : 0, ease: [0.22, 1, 0.36, 1] }}
           className="fixed inset-0 z-50 flex flex-col justify-between bg-[#030303]/96 px-[var(--gutter)] py-6 backdrop-blur-2xl"
         >
           <div className="flex items-center justify-between border-b border-[var(--line)] pb-5">
@@ -75,11 +77,11 @@ export function MobileMenu({ open, onClose, items, returnFocusRef }: MobileMenuP
               {items.map((item, idx) => (
                 <motion.li
                   key={item.to}
-                  initial={{ opacity: 0, y: 14 }}
+                  initial={enabled ? { opacity: 0, y: 14 } : false}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
-                    duration: 0.36,
-                    delay: idx * 0.03,
+                    duration: enabled ? 0.36 : 0,
+                    delay: enabled ? idx * 0.035 : 0,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                 >

@@ -15,10 +15,10 @@ export function FilterPill({ label, count, active, onClick }: FilterPillProps) {
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-[12px] transition-colors ${
+      className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-[12px] transition-all duration-200 active:scale-[0.96] ${
         active
-          ? 'border-[var(--accent)] bg-[var(--accent)] font-medium text-[var(--accent-ink)]'
-          : 'border-[var(--line)] bg-[var(--surface)] text-[var(--ink-soft)] hover:border-[var(--line-strong)] hover:text-[var(--ink)]'
+          ? 'border-[var(--accent)] bg-[var(--accent)] font-medium text-[var(--accent-ink)] shadow-[0_0_20px_-6px_rgba(255,140,89,0.55)]'
+          : 'border-[var(--line)] bg-[var(--surface)] text-[var(--ink-soft)] hover:border-[var(--line-strong)] hover:bg-white/[0.03] hover:text-[var(--ink)]'
       }`}
     >
       <span>{label}</span>

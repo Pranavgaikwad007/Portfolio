@@ -211,6 +211,14 @@ export const projects: Project[] = [
     notes:
       'Collaborative project (RehanKwatla/PROOF). Built with team; individual commit attribution intentionally kept factual.',
     featured: false,
+    screenshot: {
+      webp: '/assets/projects/proof-preview.webp',
+      avif: '/assets/projects/proof-preview.avif',
+      alt: 'PROOF Evidence-Driven Assessment Engine — BuildTrail, Decision Graph, and Code Revision Inspector',
+      width: 1024,
+      height: 482,
+      objectPosition: 'top',
+    },
   },
   {
     slug: 'saferide-ai',

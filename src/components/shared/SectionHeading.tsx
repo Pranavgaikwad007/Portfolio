@@ -57,9 +57,9 @@ export function SectionHeading({
           )}
         </motion.div>
       </div>
-      <div className="max-w-4xl">
+      <div className="max-w-4xl min-w-0">
         <TextReveal delay={0.08} y={30}>
-          <h2 className="font-display text-[clamp(38px,4.8vw,76px)] leading-[1.06] tracking-[-0.045em] text-[var(--ink)]">
+          <h2 className="font-display pr-1 text-[clamp(34px,4.5vw,70px)] leading-[1.09] tracking-[-0.032em] text-[var(--ink)]">
             {title}
           </h2>
         </TextReveal>

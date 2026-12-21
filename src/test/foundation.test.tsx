@@ -96,17 +96,18 @@ describe('Phase 1 homepage & navigation', () => {
     expect(screen.getByText(/Organizations Behind My Journey/i)).toBeInTheDocument();
   });
 
-  it('maps real screenshots strictly to the 5 supplied projects without fabricating missing ones', () => {
+  it('maps real screenshots strictly to the 6 supplied projects without fabricating missing ones', () => {
     const withShots = projects.filter((p) => Boolean(p.screenshot)).map((p) => p.slug);
     expect(withShots).toEqual([
       'pramaansetu',
       'superrr-selector',
       'continuum',
+      'proof',
       'swasthyanet',
       'foodbridge',
     ]);
     const withoutShots = projects.filter((p) => !p.screenshot).map((p) => p.slug);
-    expect(withoutShots).toEqual(['proof', 'saferide-ai']);
+    expect(withoutShots).toEqual(['saferide-ai']);
   });
 
   it('switches perspective tabs cleanly', async () => {
